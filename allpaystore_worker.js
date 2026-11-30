@@ -6913,4 +6913,23 @@ QR코드 기반 테이블 주문 시스템. 직원 호출 부담 감소, 회전�
   ctx.waitUntil(syncUrlSeen(env).catch(function(e){ console.log('[url_seen] ERROR',e&&e.message); }));
   ctx.waitUntil(indexnowDaily(env,'cron',false,false).then(function(r){ console.log('[CRON IndexNow]',JSON.stringify(r&&r.plan)); }).catch(function(e){ console.log('[CRON IndexNow] ERROR',e&&e.message); }));
  }
-}; export default APS;
+};
+/* 2026-12-01 7월에 없앤 동×업종 옛 주소(/blog/시도/구/동/업종-제품/) — 원래 응답이 404 일 때만 410(영구 삭제)으로 바꾼다.
+   살아 있는 페이지는 404 가 아니므로 절대 410 이 되지 않는다. 안내 화면은 noindex. */
+const LEGACY_BIZDONG_RE=/^\/blog\/[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9]+-[a-z0-9]+\/?$/;
+function legacyGone(){
+ return new Response('<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>없어진 페이지 | 올페이스토어</title></head>'+
+  '<body style="font-family:sans-serif;max-width:560px;margin:60px auto;padding:0 16px;line-height:1.7;color:#222"><h1 style="font-size:22px">이 페이지는 없어졌습니다</h1>'+
+  '<p>동네별·업종별로 나뉘어 있던 예전 안내 페이지는 정리되었습니다. 지역별 안내나 제품 안내에서 찾아보세요.</p>'+
+  '<p><a href="/">홈</a> · <a href="/blog/">지역별 설치</a> · <a href="/product/">제품 안내</a> · <a href="/biz/">업종별</a></p></body></html>',
+  {status:410,headers:{'Content-Type':'text/html;charset=utf-8','X-Robots-Tag':'noindex','Cache-Control':'public,max-age=86400'}});
+}
+const __apsFetch=APS.fetch;
+APS.fetch=async function(request,env,ctx){
+ const res=await __apsFetch.call(this,request,env,ctx);
+ if(res.status!==404) return res;
+ let p='';
+ try{ p=new URL(request.url).pathname; }catch(e){ return res; }
+ return LEGACY_BIZDONG_RE.test(p) ? legacyGone() : res;
+};
+export default APS;
