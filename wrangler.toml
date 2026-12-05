@@ -10,6 +10,11 @@ workers_dev = true
 pattern = "allpaystore.com/*"
 zone_name = "allpaystore.com"
 
+# www 는 워커 첫 줄에서 https://allpaystore.com 같은 경로로 301 (DNS: www CNAME allpaystore.com, Proxied — 2026-12-05)
+[[routes]]
+pattern = "www.allpaystore.com/*"
+zone_name = "allpaystore.com"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "allcare_stats"

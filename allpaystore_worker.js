@@ -4143,6 +4143,26 @@ function makeSitemapDong(){
  dongKeys.forEach(s=>{prodSlugs.forEach(p=>{parts.push(u('/blog/'+s+'/'+p+'/'));});});
  return smAddLastmod('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+parts.join('')+'</urlset>');
 }
+/* 다음(Daum) 웹마스터도구 제출용 단일 urlset (2026-12-05). robots 에는 넣지 않는다.
+   메인 사이트맵에서 주요 페이지만 고른다 — lastmod 는 메인과 같은 값(유형별 실제 변경일·글 발행일) 그대로.
+   빼는 것: 시군구×제품(/product/<p>/<시도>/<시군구>/), 업종 개별 페이지(/biz-pos/<slug>/ 등), 동 단위 전부(sitemap-dong). */
+function makeSitemapDaum(){
+ const hubs=new Set(['/','/list','/new/','/contact/','/product/','/guide/','/post/','/biz/','/biz/card/','/biz-pos/','/biz-kiosk/','/biz-table/','/biz-vending/']);
+ Object.keys(BIZ_TYPES).forEach(c=>hubs.add('/biz/'+c+'/'));
+ ['biz-pos','biz-kiosk','biz-table'].forEach(p=>['cafe','food','bar','leisure','edu','beauty','medical','retail','service','auto','office','stay','unmanned','mobile'].forEach(c=>hubs.add('/'+p+'/'+c+'/')));
+ Object.keys(VEND_CATS).forEach(c=>hubs.add('/biz-vending/'+c+'/'));
+ const keep=p=>{
+  if(hubs.has(p)) return true;
+  const s=p.split('/').filter(Boolean);
+  if(s[0]==='product') return s.length<=3;        /* 제품 대표·제품×시도 */
+  if(s[0]==='blog') return s.length<=3;           /* 시도·시군구 허브 */
+  return s[0]==='guide'||s[0]==='post';           /* 가이드·정보성 글 */
+ };
+ const urls=(makeSitemapMain().match(/<url>[\s\S]*?<\/url>/g)||[]).filter(x=>{const m=x.match(/<loc>https:\/\/allpaystore\.com([^<]*)<\/loc>/);return m&&keep(m[1]);});
+ const seen=new Set(), out=[];
+ urls.forEach(x=>{const l=x.match(/<loc>([^<]*)<\/loc>/)[1];if(!seen.has(l)){seen.add(l);out.push(x);}});
+ return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+out.join('')+'</urlset>';
+}
 function makeSitemapBizRegion(){
  // /biz-region/ 4단계 페이지들
  const base='https://allpaystore.com';
@@ -6702,7 +6722,7 @@ ${TRACK_JS}</body></html>`,{status:404,headers:{'Content-Type':'text/html;charse
  if(path==="/atom.xml"||path==="/atom") { await loadPosts(env); return new Response(atomFromRss(getRSS(), TG_ORIGIN+"/atom.xml"),{headers:{"content-type":"application/atom+xml; charset=UTF-8","cache-control":"public, max-age=3600"}}); }
  if(path==='/rss.xml'){await loadPosts(env);return new Response(getRSS(),{headers:{'Content-Type':'application/rss+xml;charset=utf-8'}});}
  if(path==='/sitemap-guide.xml') return new Response(makeSitemapGuide(),{headers:{'Content-Type':'application/xml;charset=utf-8','Cache-Control':'public,max-age=3600'}});
- if(path.match(/^\/sitemap(-v2|-v3)?(-main|-dong|-biz-region(-[1-3])?|-bizdong-(card|pos)-([1-9]))?\.xml$/)){
+ if(path.match(/^\/sitemap(-v2|-v3)?(-main|-dong|-daum|-biz-region(-[1-3])?|-bizdong-(card|pos)-([1-9]))?\.xml$/)){
   await loadPosts(env);   /* 사이트맵 생성 함수는 동기라 POSTS_CACHE 를 먼저 채운다 */
   await loadInDates(env);  /* lastmod = 유형별 실제 변경일 */
   const cache=caches.default;
@@ -6717,6 +6737,7 @@ ${TRACK_JS}</body></html>`,{status:404,headers:{'Content-Type':'text/html;charse
   if(realPath==='/sitemap.xml') xml=makeSitemap();
   else if(realPath==='/sitemap-main.xml') xml=makeSitemapMain();
   else if(realPath==='/sitemap-dong.xml') xml=makeSitemapDong();
+  else if(realPath==='/sitemap-daum.xml') xml=makeSitemapDaum();
   else if(realPath==='/sitemap-biz-region.xml') xml=makeSitemapBizRegion();
   else if(realPath.match(/^\/sitemap-biz-region-([1-3])\.xml$/)){
    const m=realPath.match(/^\/sitemap-biz-region-([1-3])\.xml$/);
