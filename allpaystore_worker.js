@@ -3084,8 +3084,7 @@ function makeProductLandingPage(prodKey){
  return `<!DOCTYPE html><html lang="ko"><head>
 <meta charset="UTF-8"><meta property="og:site_name" content="올페이스토어"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<title>${prd.ko}${aka} ${suf} — 전국 ${prd.ko}${aka} ${suf} 전문 | 올페이스토어</title>
-<meta name="description" content="전국 ${prd.ko}${aka} ${suf} 전문. ${pd.d} 무료 견적 ☎ 010-9876-8282">
+${prodKey==='card'?'<title>카드단말기 가격·설치 — 유선 월 9,900원·무선 9만·11만원, 설치비 무료 | 올페이스토어</title>\n<meta name="description" content="카드단말기 요금: 유선 월 9,900원, 무선 90,000원·110,000원(1회 구매), 설치비 무료·임대료·관리비 0원. 카드 수수료는 카드사·VAN 기준 별도. 전국 설치 상담 ☎ 010-9876-8282">':`<title>${prd.ko}${aka} ${suf} — 전국 ${prd.ko}${aka} ${suf} 전문 | 올페이스토어</title>\n<meta name="description" content="전국 ${prd.ko}${aka} ${suf} 전문. ${pd.d} 무료 견적 ☎ 010-9876-8282">`}
 <meta property="og:title" content="${prd.ko}${aka} ${suf} | 올페이스토어">
 <meta property="og:description" content="전국 ${prd.ko}${aka} ${suf} 전문. 무료 견적 010-9876-8282">
 <meta property="og:type" content="website">
@@ -3110,7 +3109,17 @@ ${CSS}
  </div>
  </div>
  <h1 style="font-size:26px;font-weight:900;color:#111;margin-bottom:16px">${prd.ko} — ${pd.t}</h1>
+ ${prodKey==='card'?`<p style="font-size:17px;color:#111;line-height:1.8;margin-bottom:14px;background:#f0f9ff;border-left:4px solid #0369a1;padding:14px 16px;border-radius:8px"><strong>카드단말기 설치 비용은 얼마인가요?</strong> 설치비는 무료입니다. 단말기 요금은 <strong>유선 월 9,900원</strong>, <strong>무선 90,000원·110,000원(1회 구매)</strong>이고 임대료·관리비는 0원입니다. 카드 결제 수수료는 카드사·VAN 기준대로 따로 부과됩니다.</p>`:''}
  <p style="font-size:15px;color:#555;line-height:1.8;margin-bottom:32px">${pd.d}</p>
+ ${prodKey==='card'?`<h2>📋 유선(월 요금) vs 무선(1회 구매) 비교</h2>
+ <table class="tbl"><thead><tr><th>구분</th><th>유선 카드단말기</th><th>무선 카드단말기</th></tr></thead><tbody>
+ <tr><td>요금 방식</td><td>월 9,900원</td><td>1회 구매 90,000원·110,000원</td></tr>
+ <tr><td>설치비</td><td>무료</td><td>무료</td></tr>
+ <tr><td>임대료·관리비</td><td>0원</td><td>0원</td></tr>
+ <tr><td>카드 결제 수수료</td><td colspan="2">카드사·VAN 기준대로 별도</td></tr>
+ <tr><td>잘 맞는 매장</td><td>계산대가 고정된 음식점·카페·소매점</td><td>배달·출장·테이블 결제·노점·행사</td></tr>
+ </tbody></table>
+ <p style="font-size:14px;color:#555;margin:8px 0 28px">자세한 가격과 자주 묻는 질문은 <a href="/product/card/price/">카드단말기 가격 한눈에</a>에서 볼 수 있습니다.</p>`:''}
  <div class="g4" style="margin-bottom:32px">
  <div class="card"><div class="ic">💳</div><div class="lb">${isR?'견적':'유선 단말기'}</div><div class="vl">${isR?'무료 방문':'월 9,900원'}</div></div>
  <div class="card"><div class="ic">⚡</div><div class="lb">빠른 설치</div><div class="vl">신속 완료</div></div>
@@ -6099,6 +6108,9 @@ const APS = {
  const url=new URL(request.url);
  /* http·www 변형은 https 비www 로 301 (2026-10-27) */
  if(/(^|\.)allpaystore\.com$/.test(url.hostname)&&(url.protocol==='http:'||url.hostname!=='allpaystore.com')) return Response.redirect('https://allpaystore.com'+url.pathname+url.search,301);
+ /* [61] 2026-12-16: /card → /product/card/, /product/… 끝 / 빠진 주소는 / 붙여 301(같은 페이지 두 주소 방지) */
+ if(/^\/card\/?$/.test(url.pathname)) return Response.redirect('https://allpaystore.com/product/card/'+url.search,301);
+ if(/^\/product(\/[^.]*)?$/.test(url.pathname)&&!url.pathname.endsWith('/')) return Response.redirect('https://allpaystore.com'+url.pathname+'/'+url.search,301);
  const path=decodeURIComponent(url.pathname).replace(/\/+$/,'')||'/';
  if(path==="/api/track"&&request.method==="POST"){try{const b=await request.json(); const __task=(async()=>{ try{
     /* 같은 방문자가 같은 버튼을 반복해 눌러도 1건만 기록·발송한다 */
