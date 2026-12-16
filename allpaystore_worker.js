@@ -3078,6 +3078,7 @@ function makeProductLandingPage(prodKey){
  const sidoForPL=sidoList.filter(s=>RK().some(k=>k.startsWith(s.s+'/'))).map(s=>({name:`${s.e} ${s.n}`,href:`/product/${prodKey}/${s.s}/`}));
  const internalLinksHtmlPL=makeInternalLinks([
    {title:`🌏 ${prd.ko} 지역별 전문 페이지`,links:sidoForPL},
+   ...(prodKey==='card'?[{title:'💳 카드단말기 가격',links:[{name:'카드단말기 가격·설치비 한눈에 (유선 월 9,900원·무선 9만·11만원)',href:'/product/card/price/'}]}]:[]),
    {title:`🛒 다른 제품 전문 페이지`,links:otherProdsPL}
  ]);
  return `<!DOCTYPE html><html lang="ko"><head>
@@ -4605,7 +4606,7 @@ function getHTML() {
 <meta name="google-site-verification" content="Fh8LXWmgn1Wirb4wpZK9z0mPVAXz-h3IH60Y0tcm6ac">
 <meta name="naver-site-verification" content="b57157dc5a153e127c9d7286fb2c6dd70ac19045">
 <meta name="DaumWebMasterTool" content="a084aba0d0bddc25d1d86ae9ead70dfa9b7b4af22de6f33824e0076f23899298:mnbfnUfBcH3+tkC3lYI3ZA==">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"올페이스토어","alternateName":"AllPayStore","url":"https://allpaystore.com/","logo":"https://allpaystore.com/images/logo.png","image":"https://allpaystore.com/images/logo.png","telephone":"+82-10-9876-8282","email":"dandylsk80@gmail.com","description":"전국 카드단말기·포스기·키오스크·테이블오더·매장 철거 설치 전문","address":{"@type":"PostalAddress","addressCountry":"KR"},"sameAs":["https://allpaystore.com/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"올페이스토어","alternateName":"AllPayStore","url":"https://allpaystore.com/","logo":"https://allpaystore.com/images/logo.png","image":"https://allpaystore.com/images/logo.png","telephone":"+82-10-9876-8282","description":"전국 카드단말기·포스기·키오스크·테이블오더·매장 철거 설치 전문","address":{"@type":"PostalAddress","addressCountry":"KR"},"sameAs":["https://allpaystore.com/"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"올페이스토어","url":"https://allpaystore.com/","potentialAction":{"@type":"SearchAction","target":"https://allpaystore.com/blog/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
 <meta property="og:title" content="카드단말기·포스기·키오스크 전국 설치 전문 | 올페이스토어">
 <meta property="og:description" content="전국 카드단말기·포스기·키오스크 설치 전문. 무료 견적, 빠른 설치. 전국 5,000+ 읍면동 직접 출장.">
@@ -6615,6 +6616,65 @@ if(path==='/biz/card'){
 ${TRACK_JS}</body></html>`;
  return new Response(h,{headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'public,max-age=86400,s-maxage=86400'}});
  }
+/* 2026-12-16 지시 #32: AI 답변 인용용 "카드단말기 가격·설치비 한눈에" — 공개 가격만, 화면 FAQ = FAQPage 글자 그대로 */
+if(path==='/product/card/price'){
+ const FQ=[
+  ['카드단말기 무선 가격은 얼마예요?','무선 카드단말기는 90,000원 또는 110,000원이고, 한 번 구매하는 방식입니다. 매달 임대료나 관리비는 없고, 어느 쪽이 맞는지는 매장에 맞게 안내해 드립니다.'],
+  ['카드단말기 설치비가 따로 드나요?','아니요, 설치비는 무료입니다. 전국 방문 설치이고 견적도 무료입니다.'],
+  ['유선 카드단말기 월 이용료는 얼마인가요?','유선은 월 9,900원입니다. 임대료와 관리비는 0원입니다.'],
+  ['카드단말기 임대료나 관리비도 내야 하나요?','아니요, 임대료와 관리비는 0원입니다. 단말기 요금(유선 월 9,900원, 무선 1회 구매)과 카드 결제 수수료만 구분해서 보시면 됩니다.'],
+  ['유선과 무선 중에 뭐가 나은가요?','계산대가 고정이면 유선, 자리 이동이나 테이블 결제가 있으면 무선이 맞습니다. 두 방식 모두 설치비는 무료라 매장 모습에 맞춰 고르면 됩니다.'],
+  ['카드 결제 수수료는 얼마나 나가요?','카드 결제 수수료는 카드사·VAN 기준대로 별도로 붙습니다. 업종과 계약 조건에 따라 달라서 상담 때 내 매장 기준으로 확인해 드립니다.'],
+  ['포스기·키오스크·테이블오더 가격은 얼마인가요?','사양에 따라 달라서 상담으로 안내해 드립니다. 필요한 기능과 대수를 알려 주시면 무료 견적을 드립니다.'],
+  ['지방이나 외곽 매장도 방문 설치가 되나요?','네, 전국 방문 설치입니다. 견적은 무료이니 010-9876-8282로 먼저 문의해 주세요.']
+ ];
+ const PD='2026-12-16';
+ const ld=[
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":FQ.map(q=>({"@type":"Question","name":q[0],"acceptedAnswer":{"@type":"Answer","text":q[1]}}))},
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://allpaystore.com/"},{"@type":"ListItem","position":2,"name":"제품 안내","item":"https://allpaystore.com/product/"},{"@type":"ListItem","position":3,"name":"카드단말기","item":"https://allpaystore.com/product/card/"},{"@type":"ListItem","position":4,"name":"가격·설치비","item":"https://allpaystore.com/product/card/price/"}]},
+  {"@context":"https://schema.org","@type":"Article","headline":"카드단말기 가격·설치비 한눈에 보기","datePublished":PD,"dateModified":PD,"inLanguage":"ko","mainEntityOfPage":"https://allpaystore.com/product/card/price/","publisher":{"@type":"Organization","name":"올페이스토어","url":"https://allpaystore.com/"}}
+ ];
+ const TD='style="border:1px solid #e5e7eb;padding:10px;text-align:left;vertical-align:top"';
+ const TH='style="border:1px solid #e5e7eb;padding:10px;text-align:left;background:#f1f5f9;font-weight:800"';
+ const faqHtml=FQ.map(q=>`<h3 style="font-size:16px;font-weight:800;color:#111;margin:20px 0 6px">${q[0]}</h3><p style="font-size:15px;line-height:1.75;color:#333;margin:0">${q[1]}</p>`).join('');
+ const h=`<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta property="og:site_name" content="올페이스토어"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><title>카드단말기 가격·설치비 한눈에 — 유선 월 9,900원·무선 9만원 | 올페이스토어</title><meta name="description" content="카드단말기 설치비 무료, 유선 월 9,900원, 무선 90,000원·110,000원. 임대료·관리비 0원. 유선·무선 비교와 수수료 구조를 쉽게 정리했습니다."><meta property="og:title" content="카드단말기 가격·설치비 한눈에 | 올페이스토어"><meta property="og:description" content="설치비 무료, 유선 월 9,900원, 무선 90,000원·110,000원(1회 구매), 임대료·관리비 0원"><meta property="og:type" content="article"><meta property="og:image" content="${ogImg('card')}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://allpaystore.com/product/card/price/"><link rel="canonical" href="https://allpaystore.com/product/card/price/">${CSS}${ld.map(x=>`<script type="application/ld+json">${JSON.stringify(x)}<\/script>`).join('')}<script async src="https://www.googletagmanager.com/gtag/js?id=G-XGGYRJLGYL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());gtag(\'config\',\'G-XGGYRJLGYL\');document.addEventListener(\'click\',function(e){var t=e.target.closest(\'a\');if(!t)return;var c=t.className||\'\';var p={page_path:location.pathname,page_title:document.title};if(c.indexOf(\'fl-tel\')>=0||c.indexOf(\'cta-main\')>=0||c.indexOf(\'tel-btn\')>=0)gtag(\'event\',\'click_tel\',p);else if(c.indexOf(\'fl-sms\')>=0||c.indexOf(\'cta-sms\')>=0)gtag(\'event\',\'click_sms\',p);else if(c.indexOf(\'fl-chat\')>=0||c.indexOf(\'cta-sub\')>=0)gtag(\'event\',\'click_chat\',p);});</script><script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script><script type="text/javascript">if(!wcs_add) var wcs_add = {};wcs_add["wa"] = "2dfadda902e10c";if(window.wcs) {wcs_do();}</script></head><body>
+<nav class="gnb"><div class="gnb-in"><a href="/" class="logo"><img src="/images/logo.png" alt="올페이스토어" style="height:24px"><span>올페이스토어</span></a><div class="gnb-nav"><a href="/#find-sec">지역별 설치</a><a href="/product/" style="color:#111;font-weight:800">제품 안내</a><a href="/biz/">업종별</a><a href="/contact/" style="color:#111;font-weight:800">문의하기</a></div><a href="tel:01098768282" class="tel-btn">📞<span class="btn-tx"> 010-9876-8282</span></a><span class="telt htel">📞 010-9876-8282</span></div></nav>
+<div class="wrap" style="padding-top:24px;max-width:760px">
+<p style="font-size:13px;color:#888;margin-bottom:12px"><a href="/" style="color:#888;text-decoration:none">홈</a> &gt; <a href="/product/" style="color:#888;text-decoration:none">제품 안내</a> &gt; <a href="/product/card/" style="color:#888;text-decoration:none">카드단말기</a> &gt; 가격·설치비</p>
+<h1 style="font-size:26px;font-weight:900;color:#111;margin:0 0 14px;line-height:1.35">카드단말기 가격·설치비 한눈에 보기</h1>
+<p style="font-size:16px;line-height:1.8;color:#111;margin:0 0 10px"><b>카드단말기 설치비는 무료이고, 임대료와 관리비도 0원입니다.</b> 요금은 유선이 월 9,900원, 무선은 한 번 구매하는 방식으로 90,000원 또는 110,000원입니다.</p>
+<p style="font-size:15px;line-height:1.8;color:#333;margin:0 0 22px">전국 어디든 방문해서 설치해 드리며 견적은 무료입니다. 상담 전화는 010-9876-8282입니다.</p>
+<h2 style="font-size:19px;font-weight:900;color:#111;margin:26px 0 10px">유선과 무선 한눈에 비교</h2>
+<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:14px;line-height:1.6;min-width:420px"><thead><tr><th ${TH}>구분</th><th ${TH}>유선</th><th ${TH}>무선</th></tr></thead><tbody>
+<tr><td ${TD}>요금</td><td ${TD}><b>월 9,900원</b></td><td ${TD}><b>90,000원 또는 110,000원</b>(1회 구매)</td></tr>
+<tr><td ${TD}>설치비</td><td ${TD}>무료</td><td ${TD}>무료</td></tr>
+<tr><td ${TD}>임대료·관리비</td><td ${TD}>0원</td><td ${TD}>0원</td></tr>
+<tr><td ${TD}>결제 방식</td><td ${TD}>인터넷선을 꽂아 쓰는 고정형</td><td ${TD}>들고 다니며 쓰는 이동형</td></tr>
+<tr><td ${TD}>맞는 매장</td><td ${TD}>계산대가 한 곳에 있는 카페·식당·소매점</td><td ${TD}>테이블 결제, 배달, 야외 판매, 이동이 잦은 매장</td></tr>
+</tbody></table></div>
+<p style="font-size:14px;color:#555;margin:8px 0 0">카드 결제 수수료는 이 표에 들어 있지 않고, 카드사·VAN 기준대로 따로 붙습니다.</p>
+<h2 style="font-size:19px;font-weight:900;color:#111;margin:28px 0 10px">내 매장에 맞는 단말기 고르는 법</h2>
+<ul style="font-size:15px;line-height:1.8;color:#333;padding-left:20px;margin:0">
+<li>계산하는 자리가 늘 같은 곳이면 유선이 월 부담이 일정해 계산이 쉽습니다.</li>
+<li>손님 자리나 문 앞에서 결제받는다면 무선이 편합니다.</li>
+<li>한 번에 내는 돈을 줄이고 싶으면 유선, 매달 나가는 돈을 없애고 싶으면 무선을 보세요.</li>
+<li>포스기·키오스크·테이블오더를 같이 쓸 계획이면 단말기만 따로 정하지 말고 함께 상담받으세요.</li>
+<li>어느 쪽이 나을지 모르겠으면 매장 사진이나 구조를 알려 주세요. 방문 견적은 무료입니다.</li>
+</ul>
+<h2 style="font-size:19px;font-weight:900;color:#111;margin:28px 0 10px">카드 수수료는 누가 정하나요</h2>
+<p style="font-size:15px;line-height:1.8;color:#333;margin:0">카드 결제 수수료는 우리가 정하는 금액이 아니라 카드사 기준으로 정해집니다. 단말기에서 카드사로 결제 정보를 전달해 주는 중간 회사를 VAN사라고 부르는데, 이 VAN 이용 비용도 기준대로 따로 계산됩니다. 그래서 단말기 요금과 결제 수수료는 서로 다른 항목입니다. 내 매장에 적용되는 수수료는 카드사와 계약 조건에 따라 달라지므로 상담 때 확인해 드립니다.</p>
+<h2 style="font-size:19px;font-weight:900;color:#111;margin:28px 0 4px">자주 묻는 질문</h2>
+${faqHtml}
+<p style="font-size:13px;color:#777;margin:26px 0 0">2026년 12월 16일 기준으로 정리했습니다.</p>
+<p style="font-size:14px;margin:14px 0 0"><a href="/product/card/" style="color:#1d4ed8;font-weight:700">카드단말기 설치 안내 보기 →</a></p>
+<div class="cta"><h3>💳 카드단말기 무료 견적</h3><p>설치비 무료 · 유선 월 9,900원 · 무선 9만·11만원(1회)</p><a href="tel:01098768282" class="cta-main">📞 010-9876-8282</a><span class="telt ctat">📞 010-9876-8282</span> <a href="sms:01098768282" class="cta-sms">📱 문자상담</a> <a href="/contact/?product=card" class="cta-sub">💬 상담 문의</a></div></div>${makeSiteFooter()}<div class="fl-wrap">
+ <a href="tel:01098768282" class="fl-tel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5 19.79 19.79 0 01.22 2.84 2 2 0 012.18 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.15a16 16 0 006.94 6.94l1.41-1.41a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></a><span class="telt fabt">📞 010-9876-8282</span><a href="sms:01098768282" class="fl-sms"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/><line x1="8" y1="11" x2="8" y2="11.01"/><line x1="12" y1="11" x2="12" y2="11.01"/><line x1="16" y1="11" x2="16" y2="11.01"/></svg></a>
+ <a href="/contact/?product=card" class="fl-chat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></a>
+</div>
+${TRACK_JS}</body></html>`;
+ return new Response(h,{headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'public,max-age=3600,s-maxage=3600'}});
+}
 if(path==='/product'){
  const prodLinks=Object.entries(PRODUCTS).map(([k,v])=>`<a href="/product/${k}/" class="pd-card"><span class="pd-ic">${v.emoji}</span><span class="pd-name">${v.ko}</span></a>`).join('');
  const h=`<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta property="og:site_name" content="올페이스토어"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -6784,26 +6844,32 @@ ${TRACK_JS}</body></html>`,{status:404,headers:{'Content-Type':'text/html;charse
  if(path==='/llms.txt'){
   const llms=`# 올페이스토어 (AllPayStore)
 
-> 전국 카드단말기·포스기·키오스크·테이블오더·자판기·매장 철거 설치 전문 업체. 무료 견적, 빠른 설치, A/S 지원.
+> 카드단말기·포스기·키오스크·테이블오더 설치를 전국 방문으로 해 드리고 무료 견적을 드립니다. 카드단말기는 설치비 무료, 유선 월 9,900원, 무선 90,000원·110,000원(1회 구매), 임대료·관리비 0원입니다. 카드 결제 수수료는 카드사·VAN 기준대로 별도입니다. 포스기·키오스크·테이블오더·자판기 가격은 사양에 따라 상담으로 안내합니다. 상담 전화 010-9876-8282.
+
+## 핵심 페이지
+- [카드단말기 가격·설치비 한눈에](https://allpaystore.com/product/card/price/): 유선·무선 비교표, 수수료 설명, 자주 묻는 질문 8개
+- [카드단말기 설치](https://allpaystore.com/product/card/): 유선·무선 단말기 소개와 지역별 안내
+- [제품 안내](https://allpaystore.com/product/): 카드단말기·포스기·키오스크·테이블오더·자동판매기·매장 철거
+- [업종별 안내](https://allpaystore.com/biz/): 업종에 맞는 장비 안내
+- [문의](https://allpaystore.com/contact/): 무료 견적 신청
 
 ## 회사 정보
 
 - **상호**: 올페이스토어 (AllPayStore)
 - **연락처**: 010-9876-8282
-- **이메일**: dandylsk@naver.com
 - **웹사이트**: https://allpaystore.com
 - **서비스 지역**: 대한민국 전국 (5,000+ 읍면동 직접 출장)
 
 ## 주요 서비스
 
 ### 카드단말기 (Card Terminal)
-신용카드·체크카드·삼성페이·카카오페이·QR결제 모두 지원하는 매장용 결제 단말기. 설치비 무료, 가맹비 무료, 당일 세팅 가능.
+신용카드·체크카드·삼성페이·카카오페이·QR결제 모두 지원하는 매장용 결제 단말기. 설치비 무료, 유선 월 9,900원, 무선 90,000원·110,000원(1회 구매), 임대료·관리비 0원.
 
 ### 포스기 (POS System)
 주문 접수·결제·재고 관리·매출 분석을 통합한 매장 운영 시스템. 카페·음식점·소매점·뷰티·의료 등 업종 맞춤 설정 제공.
 
 ### 키오스크 (Self-order Kiosk)
-무인 주문·결제 키오스크. 인건비 절감, 주문 정확도 향상, 피크타임 매출 증가. 카페·음식점·무인매장 특화.
+무인 주문·결제 키오스크. 카페·음식점·무인매장에 많이 씁니다. 가격은 사양에 따라 상담으로 안내합니다.
 
 ### 테이블오더 (Table Order)
 QR코드 기반 테이블 주문 시스템. 직원 호출 부담 감소, 회전율 향상, 추가 주문 유도.
@@ -6829,7 +6895,7 @@ QR코드 기반 테이블 주문 시스템. 직원 호출 부담 감소, 회전�
 ## 자주 묻는 질문
 
 ### Q. 카드단말기 설치비가 정말 무료인가요?
-네, 설치비·가맹비 모두 무료입니다. 카드 결제 수수료(VAN사 수수료)만 정상 적용됩니다.
+네, 설치비는 무료입니다. 단말기 요금은 유선 월 9,900원, 무선 90,000원·110,000원(1회 구매)이고 임대료·관리비는 0원입니다. 카드 결제 수수료는 카드사·VAN 기준대로 별도입니다.
 
 ### Q. 키오스크는 어떤 업종에 적합한가요?
 카페·음식점·무인매장·헬스장·병원·학원 등 주문/접수가 반복되는 모든 업종에 적합합니다. 매장 규모와 운영 방식에 따라 1~3대를 권장합니다.
@@ -6864,7 +6930,6 @@ QR코드 기반 테이블 주문 시스템. 직원 호출 부담 감소, 회전�
 
 - **상호:** 올페이스토어 (AllPayStore)
 - **연락처:** 010-9876-8282
-- **이메일:** dandylsk80@gmail.com, dandylsk@naver.com
 - **웹사이트:** https://allpaystore.com
 - **서비스 지역:** 대한민국 전국 (시도 17개, 시군구 252개, 읍면동 5,000+)
 
@@ -6874,8 +6939,10 @@ QR코드 기반 테이블 주문 시스템. 직원 호출 부담 감소, 회전�
 - 신용카드·체크카드·삼성페이·QR결제 단말기
 - 무선/유선, 휴대형, 거치형 모두 취급
 - 매장 운영 카페·음식점·미용실·병원·편의점·노점 등 모든 업종
+- 설치비 무료, 유선 월 9,900원, 무선 90,000원·110,000원(1회 구매), 임대료·관리비 0원, 카드 결제 수수료는 카드사·VAN 기준대로 별도
 - 무료 견적 및 빠른 설치
 - URL: https://allpaystore.com/product/card/
+- 가격 정리: https://allpaystore.com/product/card/price/
 
 ### 2. 포스기 (POS System)
 - 매장 통합 결제·주문·재고관리 시스템
