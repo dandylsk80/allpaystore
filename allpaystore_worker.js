@@ -3598,7 +3598,7 @@ ${CSS}
  <div class="faq"><div class="faq-q">Q. 카드단말기·포스기·키오스크를 따로 계약해야 하나요?</div><div class="faq-a">올페이스토어는 <strong>원스톱 통합 계약</strong>으로 처리합니다. 한 번의 상담으로 ${emd} 매장에 최적화된 솔루션을 제안드립니다.</div></div>
  <div class="faq"><div class="faq-q">Q. ${emd} 견적은 어떻게 받나요?</div><div class="faq-a">전화(010-9876-8282) 또는 카카오톡으로 문의 주시면 됩니다. 업종과 매장 규모를 말씀해 주시면 <strong>1분 안에 예상 견적</strong>을 안내드리며 무료 견적도 가능합니다.</div></div>
  <div class="cta">
- <h3>📞 ${emd} 카드단말기 무료 견적 받기</h3>
+ <h3>📞 ${emd} 카드단말기 견적 받기 (견적 무료)</h3>
  <p>${full} 매장에 딱 맞는 장비를 전문가가 직접 추천해 드립니다.<br>카드단말기 · 포스기 · 키오스크 통합 상담</p>
  <a href="tel:01098768282" class="cta-main">📞 010-9876-8282</a><span class="telt ctat">📞 010-9876-8282</span>
  <a href="sms:01098768282" class="cta-sms">📱 문자상담</a>
