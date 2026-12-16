@@ -5250,7 +5250,7 @@ a{text-decoration:none;color:inherit}
  <div class="hc-top"><div class="hc-ic">💳</div><div><div class="hc-tit">카드단말기 요금</div><div class="hc-sub">설치비 무료 · 임대료·관리비 0원</div></div></div>
  <div class="hc-stats">
  <div class="hc-stat"><div class="hc-num">9,900원</div><div class="hc-lbl">유선 · 월 요금</div></div>
- <div class="hc-stat"><div class="hc-num">9만·11만원</div><div class="hc-lbl">무선 · 1회 구매</div></div>
+ <div class="hc-stat"><div class="hc-num">9만원~</div><div class="hc-lbl">무선 · 9만·11만원 1회 구매</div></div>
  </div>
  <div class="hc-sub">카드 결제 수수료는 카드사·VAN 기준대로 별도입니다. 포스기·키오스크·테이블오더는 사양에 따라 상담으로 안내합니다.</div>
  </div>
@@ -5862,27 +5862,8 @@ document.querySelectorAll('.rm-q').forEach(q=>{
  setInterval(function(){go(ri+1);},4000);
 })();
 (function(){
- const areas=[
- {a:'강남구 카드단말기 설치',c:'350+',s:'98%',b1:94,b2:87},
- {a:'홍대입구 포스기 설치',c:'280+',s:'97%',b1:92,b2:89},
- {a:'해운대구 키오스크 설치',c:'310+',s:'99%',b1:96,b2:91},
- {a:'수원시 테이블오더 설치',c:'260+',s:'97%',b1:91,b2:85},
- {a:'명동 카드단말기 설치',c:'420+',s:'98%',b1:95,b2:90},
- {a:'부평구 키오스크 설치',c:'190+',s:'96%',b1:90,b2:86},
-  {a:'강서구 포스기 설치',c:'240+',s:'98%',b1:92,b2:87},
- {a:'대전 유성구 키오스크 설치',c:'180+',s:'96%',b1:89,b2:84},
- {a:'제주시 카드단말기 설치',c:'150+',s:'97%',b1:91,b2:86},
- {a:'분당구 테이블오더 설치',c:'290+',s:'98%',b1:94,b2:90},
- 
- {a:'서초구 포스기 설치',c:'330+',s:'99%',b1:95,b2:91},
- {a:'일산 카드단말기 설치',c:'270+',s:'97%',b1:93,b2:87},
- {a:'송파구 키오스크 설치',c:'300+',s:'98%',b1:94,b2:89},
- {a:'광주 서구 매장 철거',c:'120+',s:'96%',b1:88,b2:83},
- {a:'노원구 카드단말기 설치',c:'230+',s:'97%',b1:91,b2:86},
- {a:'청주시 포스기 설치',c:'160+',s:'96%',b1:90,b2:85},
- {a:'김포시 테이블오더 설치',c:'200+',s:'97%',b1:92,b2:87},
- {a:'용인시 키오스크 설치',c:'250+',s:'98%',b1:93,b2:88}
- ];
+ const areas=[]; /* 2026-12-16 근거 없는 지역별 건수·만족도 삭제(지시 #25) */
+ if(!areas.length)return;
  let idx=0;
  const el=document.getElementById('hc-area');
  if(!el)return;
