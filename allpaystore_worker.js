@@ -1832,7 +1832,7 @@ function makeProductBlog(sido,sigungu,emd,slug,prodKey){
  <tbody>
  <tr><td>결제 방식</td><td>IC·마그네틱</td><td>IC·NFC·QR</td><td class="hi">IC·NFC·QR·간편결제 전부</td></tr>
  <tr><td>설치 위치</td><td>고정 카운터</td><td>테이블·배달 이동</td><td class="hi">어디서든 가능</td></tr>
- <tr><td>설치비</td><td>${pk(["별도 문의","매장별 상이","견적 필요"],h)}</td><td>${pk(["별도 문의","매장별 상이","견적 필요"],h2)}</td><td class="hi">${pk(["별도 문의","맞춤 견적","무료 상담"],h)}</td></tr>
+ <tr><td>설치비</td><td>${pkf(["별도 문의","매장별 상이","견적 필요"],h,["무료","무료","무료"])}</td><td>${pkf(["별도 문의","매장별 상이","견적 필요"],h2,["무료","무료","무료"])}</td><td class="hi">${pkf(["별도 문의","맞춤 견적","무료 상담"],h,["무료","무료","무료"])}</td></tr>
  <tr><td>요금</td><td class="hi">유선 월 9,900원</td><td class="hi">무선 90,000원·<span class="nw">110,000원(1회)</span></td><td class="hi">상담 때 안내</td></tr>
  <tr><td>포스 연동</td><td>별도 필요</td><td>일부 지원</td><td class="hi">기본 내장</td></tr>
  <tr><td>${emd} 추천</td><td>${pk(['소형 매장','구멍가게·슈퍼','1인 매장'],h2)}</td><td>${pk(['배달·테이블','이동매장·출장','카페·음식점'],h2)}</td><td class="hi">${pk(['카페·식당·마트','편의점·병원','뷰티샵·학원'],h2)}</td></tr>
@@ -1907,7 +1907,7 @@ function makeProductBlog(sido,sigungu,emd,slug,prodKey){
  <thead><tr><th>구분</th><th>일체형 포스</th><th>태블릿 포스</th><th>클라우드 포스</th></tr></thead>
  <tbody>
  <tr><td>특징</td><td>올인원 터치스크린</td><td>태블릿+카드리더기</td><td class="hi">앱 기반·다매장</td></tr>
- <tr><td>설치비</td><td>${pk(["별도 문의","매장별 상이","견적 필요"],h)}</td><td>${pk(["별도 문의","매장별 상이","견적 필요"],h2)}</td><td class="hi">${pk(["별도 문의","맞춤 견적","무료 상담"],h)}</td></tr>
+ <tr><td>설치비</td><td>${pkf(["별도 문의","매장별 상이","견적 필요"],h,["무료","무료","무료"])}</td><td>${pkf(["별도 문의","매장별 상이","견적 필요"],h2,["무료","무료","무료"])}</td><td class="hi">${pkf(["별도 문의","맞춤 견적","무료 상담"],h,["무료","무료","무료"])}</td></tr>
  <tr><td>매출 분석</td><td>기본 제공</td><td>앱 연동</td><td class="hi">실시간 대시보드</td></tr>
  <tr><td>배달 연동</td><td>별도 모듈</td><td>앱 설치</td><td class="hi">배민·요기요·쿠팡 기본</td></tr>
  <tr><td>${emd} 추천</td><td>${pk(['대형 식당·마트','한식·중식·일식','프랜차이즈'],h)}</td><td>${pk(['카페·소형 매장','디저트·베이커리','1인 카페'],h2)}</td><td class="hi">${pk(['배달·프랜차이즈','다매장 운영자','외식 복합 매장'],h)}</td></tr>
@@ -1982,7 +1982,7 @@ function makeProductBlog(sido,sigungu,emd,slug,prodKey){
  <tr><td>원격 모니터링</td><td>제한적</td><td class="hi">스마트폰 실시간</td><td class="hi">스마트폰 + AI 알림</td></tr>
  <tr><td>야간 촬영</td><td>적외선 기본</td><td>컬러 야간</td><td class="hi">AI 컬러 나이트비전</td></tr>
  <tr><td>저장 기간</td><td>7~15일</td><td>15~30일</td><td class="hi">30~90일</td></tr>
- <tr><td>설치비</td><td>${pk(["별도 문의","매장별 상이","견적 필요"],h)}</td><td>${pk(["별도 문의","매장별 상이","견적 필요"],h2)}</td><td class="hi">${pk(["별도 문의","맞춤 견적","무료 상담"],h)}</td></tr>
+ <tr><td>설치비</td><td>${pkf(["별도 문의","매장별 상이","견적 필요"],h,["무료","무료","무료"])}</td><td>${pkf(["별도 문의","매장별 상이","견적 필요"],h2,["무료","무료","무료"])}</td><td class="hi">${pkf(["별도 문의","맞춤 견적","무료 상담"],h,["무료","무료","무료"])}</td></tr>
  </tbody>
  </table>
  <h2>✅ ${pk([""+emd+" CCTV 설치 시 얻는 실질적 효과","CCTV 설치 후 "+emd+" 매장이 달라지는 점",""+emd+" 사장님이 CCTV를 설치하면 좋은 이유"],h)}</h2>
@@ -2011,7 +2011,7 @@ function makeProductBlog(sido,sigungu,emd,slug,prodKey){
  <tr><td>도입 비용</td><td class="hi">상담 때 견적으로 안내</td><td>상담 때 견적으로 안내</td><td>상담 때 견적으로 안내</td></tr>
  <tr><td>주문 방식</td><td>고객 스마트폰</td><td class="hi">매장 태블릿</td><td>고객 스마트폰</td></tr>
  <tr><td>고객 편의성</td><td>${pk(["앱 설치 필요 시 불편","브라우저 접속 필요","스마트폰 필수"],h2)}</td><td class="hi">${pk(["직관적, 누구나 쉽게","터치 한 번이면 끝","사진 보고 바로 주문"],h)}</td><td>${pk(["NFC 지원폰 필요","NFC 미지원 시 불가","아이폰 호환 주의"],h2)}</td></tr>
- <tr><td>설치비</td><td>${pk(["별도 문의","매장별 상이","견적 필요"],h)}</td><td>${pk(["별도 문의","매장별 상이","견적 필요"],h2)}</td><td class="hi">${pk(["별도 문의","맞춤 견적","무료 상담"],h)}</td></tr>
+ <tr><td>설치비</td><td>${pkf(["별도 문의","매장별 상이","견적 필요"],h,["무료","무료","무료"])}</td><td>${pkf(["별도 문의","매장별 상이","견적 필요"],h2,["무료","무료","무료"])}</td><td class="hi">${pkf(["별도 문의","맞춤 견적","무료 상담"],h,["무료","무료","무료"])}</td></tr>
  <tr><td>이용 요금</td><td class="hi">상담 때 견적으로 안내</td><td class="hi">상담 때 견적으로 안내</td><td class="hi">상담 때 견적으로 안내</td></tr>
  <tr><td>추천 매장</td><td>소형 카페·간식점</td><td class="hi">음식점·주점·카페</td><td>프랜차이즈</td></tr>
  </tbody>
@@ -2166,7 +2166,7 @@ function makeProductBlog(sido,sigungu,emd,slug,prodKey){
   emd+' 사장님 '+prd.ko+' '+suf+' 상담 안내'
  ];
  /* #104: 화면 FAQ 와 FAQPage 구조화 데이터를 같은 문장으로 */
- const fq1=pk([`${emd}에서 ${prd.ko} 빠른 ${J(act,"이","가")} 가능한가요?`,`${emd} 지역도 빠른 ${J(act,"이","가")} 되나요?`,`${sido} ${emd}까지 출장 ${J(act,"이","가")} 가능한가요?`],h),fa1=pkf([
+ const fq1=pkf([`${emd}에서 ${prd.ko} 빠른 ${J(act,"이","가")} 가능한가요?`,`${emd} 지역도 빠른 ${J(act,"이","가")} 되나요?`,`${sido} ${emd}까지 출장 ${J(act,"이","가")} 가능한가요?`],h,[`${emd}에서 ${isRemoval?'':prd.ko+' '}빠른 ${J(act,"이","가")} 가능한가요?`,`${emd} 지역도 빠른 ${J(act,"이","가")} 되나요?`,`${sido} ${emd}까지 출장 ${J(act,"이","가")} 가능한가요?`]),fa1=pkf([
  `네, 가능합니다. 올페이스토어는 ${sido} 전 지역 직접 방문 서비스를 제공하며, ${isRemoval?'현장 규모에 따라 빠른 일정으로 철거를 완료합니다.':'상담 후 빠른 설치를 진행합니다.'}`,
  `물론입니다. ${J(emd,"을","를")} 포함한 ${sigungu} 전 지역에 직접 방문하며, ${isRemoval?'소규모 매장은 빠른 철거가 가능합니다.':'장비 재고 확인 후 빠른 설치를 진행합니다.'}`,
  `${sido} ${sigungu} ${emd} 지역은 올페이스토어의 직접 ${act} 서비스 범위에 포함됩니다. ${isRemoval?'현장 규모에 따라 일정을 조율해드립니다.':'빠른 설치가 완료됩니다.'}`
@@ -2175,7 +2175,7 @@ function makeProductBlog(sido,sigungu,emd,slug,prodKey){
  `물론입니다. ${J(emd,"을","를")} 포함한 ${sigungu} 전 지역에 직접 방문하며, ${isRemoval?'소규모 매장은 빠른 철거가 가능합니다.':'장비 재고 확인 후 빠른 설치를 진행합니다.'}`,
  `${sido} ${sigungu} ${emd} 지역은 올페이스토어의 직접 ${act} 서비스 범위에 포함됩니다. ${isRemoval?'현장 규모에 따라 일정을 조율해드립니다.':'상담 후 일정을 맞춰 설치해 드립니다.'}`
  ]);
- const fq2=pk([`${prd.ko} 비용은 얼마인가요?`,`${emd} ${prd.ko} ${act} 비용이 궁금합니다`,`${prd.ko} ${J(isRemoval?'철거비':'설치비',"은","는")} 얼마나 드나요?`],h2),fa2=isRemoval?pkf(['매장 면적과 구조에 따라 다르며, 무료 견적 후 정찰제로 비용을 확정합니다. 추가 비용이 발생하지 않습니다.','현장 분석 후 정찰제로 견적을 확정하며, 소상공인 대상 정부 보조금(희망리턴패키지)으로 비용을 절감할 수 있습니다.','무료 견적 후 정확한 비용을 안내드립니다. 정찰제 운영으로 추가 비용이 없으며, 보조금 신청도 도와드립니다.'],h,['매장 면적과 구조에 따라 다르며, 무료 견적 후 비용을 확정합니다. 작업 범위가 달라지면 먼저 안내드립니다.','현장 분석 후 견적을 확정하며, 소상공인 대상 정부 보조금(희망리턴패키지)으로 비용을 줄일 수 있는지 안내합니다.','무료 견적 후 비용을 안내드립니다. 보조금 신청도 도와드립니다.']):(prodKey==='cctv'?pk(['매장 규모와 카메라 대수에 따라 비용이 달라집니다. 무료 견적을 통해 정확한 비용을 안내드립니다.','CCTV는 4채널~16채널 구성에 따라 비용이 달라지며, 무료 견적 후 안내드립니다.','매장에 맞는 최적의 CCTV 구성을 무료로 설계해드립니다. 견적 문의 010-9876-8282'],h2):((o,n)=>n[o.indexOf(pk(o,h2))])(['설치비 무료, 유선 월 9,900원·무선 9만·11만원(1회), 임대료·관리비 0원으로 진행됩니다. VAN사 제휴를 통해 설치비를 전액 지원합니다.','올페이스토어는 설치비·월 이용료 모두 무료입니다. 카드 결제 시 VAN사 수수료만 정상 부과됩니다.',`${emd} 지역 ${p.biz[0]} 매장 기준, 설치비 무료입니다. 패키지 설치 시 추가 할인도 적용됩니다.`],prodKey!=='card'?['설치비 무료로 진행되며, 기기 요금은 매장 구성에 맞춰 견적으로 안내드립니다.','설치비는 무료이고, 기기 요금은 상담 때 견적으로 안내드립니다.',`${emd} 지역 ${p.biz[0]} 매장 기준, 설치비 무료입니다.`]:['설치비 무료, 유선 월 9,900원·무선 90,000원·110,000원(1회), 임대료·관리비 0원으로 진행됩니다. 카드 수수료는 카드사·VAN 기준 별도입니다.','올페이스토어는 설치비 무료, 임대료·관리비 0원입니다. 카드 수수료는 카드사·VAN 기준 별도입니다.',`${emd} 지역 ${p.biz[0]} 매장 기준, 설치비 무료입니다.`]));
+ const fq2=pkf([`${prd.ko} 비용은 얼마인가요?`,`${emd} ${prd.ko} ${act} 비용이 궁금합니다`,`${prd.ko} ${J(isRemoval?'철거비':'설치비',"은","는")} 얼마나 드나요?`],h2,[`${prd.ko} 비용은 얼마인가요?`,`${emd} ${isRemoval?'':prd.ko+' '}${act} 비용이 궁금합니다`,`${isRemoval?'':prd.ko+' '}${J(isRemoval?'철거비':'설치비',"은","는")} 얼마나 드나요?`]),fa2=isRemoval?pkf(['매장 면적과 구조에 따라 다르며, 무료 견적 후 정찰제로 비용을 확정합니다. 추가 비용이 발생하지 않습니다.','현장 분석 후 정찰제로 견적을 확정하며, 소상공인 대상 정부 보조금(희망리턴패키지)으로 비용을 절감할 수 있습니다.','무료 견적 후 정확한 비용을 안내드립니다. 정찰제 운영으로 추가 비용이 없으며, 보조금 신청도 도와드립니다.'],h,['매장 면적과 구조에 따라 다르며, 무료 견적 후 비용을 확정합니다. 작업 범위가 달라지면 먼저 안내드립니다.','현장 분석 후 견적을 확정하며, 소상공인 대상 정부 보조금(희망리턴패키지)으로 비용을 줄일 수 있는지 안내합니다.','무료 견적 후 비용을 안내드립니다. 보조금 신청도 도와드립니다.']):(prodKey==='cctv'?pk(['매장 규모와 카메라 대수에 따라 비용이 달라집니다. 무료 견적을 통해 정확한 비용을 안내드립니다.','CCTV는 4채널~16채널 구성에 따라 비용이 달라지며, 무료 견적 후 안내드립니다.','매장에 맞는 최적의 CCTV 구성을 무료로 설계해드립니다. 견적 문의 010-9876-8282'],h2):((o,n)=>n[o.indexOf(pk(o,h2))])(['설치비 무료, 유선 월 9,900원·무선 9만·11만원(1회), 임대료·관리비 0원으로 진행됩니다. VAN사 제휴를 통해 설치비를 전액 지원합니다.','올페이스토어는 설치비·월 이용료 모두 무료입니다. 카드 결제 시 VAN사 수수료만 정상 부과됩니다.',`${emd} 지역 ${p.biz[0]} 매장 기준, 설치비 무료입니다. 패키지 설치 시 추가 할인도 적용됩니다.`],prodKey!=='card'?['설치비 무료로 진행되며, 기기 요금은 매장 구성에 맞춰 견적으로 안내드립니다.','설치비는 무료이고, 기기 요금은 상담 때 견적으로 안내드립니다.',`${emd} 지역 ${p.biz[0]} 매장 기준, 설치비 무료입니다.`]:['설치비 무료, 유선 월 9,900원·무선 90,000원·110,000원(1회), 임대료·관리비 0원으로 진행됩니다. 카드 수수료는 카드사·VAN 기준 별도입니다.','올페이스토어는 설치비 무료, 임대료·관리비 0원입니다. 카드 수수료는 카드사·VAN 기준 별도입니다.',`${emd} 지역 ${p.biz[0]} 매장 기준, 설치비 무료입니다.`]));
  const fq3o=isRemoval?['철거 후 원상복구도 해주나요?','다른 장비도 함께 철거할 수 있나요?','철거 폐기물 처리는 어떻게 하나요?']:['기존 장비와 연동이 되나요?','다른 장비와 함께 설치할 수 있나요?','A/S는 어떻게 받나요?'];
  /* #109: 질문과 답을 한 쌍으로 — 질문은 옛 선택 그대로, 답은 같은 번호 */
  const fq3=pk(fq3o,h),fa3=(isRemoval?['네, 철거 후 바닥·벽면 원상복구까지 포함하여 진행합니다. 복구 범위는 현장 확인 후 안내드립니다.','네, 카드단말기·포스기·키오스크 등 매장 내 모든 장비를 한번에 철거할 수 있습니다. 신규 장비 교체도 동시에 가능합니다.','모든 폐기물은 관련 법규에 따라 적법하게 처리됩니다. 폐기물 처리 비용은 견적 때 함께 안내드립니다.']:[`올페이스토어가 설치하는 ${J(prd.ko,"은","는")} 기존 카드단말기·포스기와 호환됩니다. 오래된 장비는 사전 호환성 확인 후 최적의 연동 방안을 안내드립니다.`,'네, 여러 장비를 함께 설치할 수 있습니다. 매장 구성에 맞춰 설치 순서와 장비 간 연동 방법을 상담 때 안내드립니다.','장비 장애 시 원격 지원으로 빠르게 해결해드립니다. 원격으로 해결이 안 되면 현장 출동 서비스를 제공합니다.'])[fq3o.indexOf(fq3)];
@@ -2207,7 +2207,7 @@ ${CSS}
 </div></nav>
 <div class="wrap" style="padding-top:28px">
  ${crumbHtmlP}
- <div class="thumb" style="position:relative;border-radius:12px;overflow:hidden;background:#f3f4f6"><img src="${photoUrl}" alt="${emd} ${prd.ko} ${suf} 올페이스토어" width="1200" height="500" loading="eager" style="width:100%;height:100%;object-fit:cover;display:block" referrerpolicy="no-referrer"><div style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,.95);padding:6px 12px;border-radius:20px;font-size:14px;font-weight:800;color:#1D4ED8;box-shadow:0 2px 8px rgba(0,0,0,.25)">${prd.emoji} ${prd.ko} ${suf}</div><div style="position:absolute;bottom:0;left:0;right:0;padding:20px 24px;background:linear-gradient(to top,rgba(0,0,0,.8),transparent)"><span style="font-size:22px;font-weight:800;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.5);display:block;line-height:1.3">${emd} ${prd.ko} ${isRemoval?'철거':'설치'}</span><span style="font-size:14px;color:rgba(255,255,255,.9);margin-top:4px;display:block">📍 ${full} · 무료 견적 · <span class="tel-no">☎ 010-9876-8282</span></span></div></div>
+ <div class="thumb" style="position:relative;border-radius:12px;overflow:hidden;background:#f3f4f6"><img src="${photoUrl}" alt="${emd} ${prd.ko} ${suf} 올페이스토어" width="1200" height="500" loading="eager" style="width:100%;height:100%;object-fit:cover;display:block" referrerpolicy="no-referrer"><div style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,.95);padding:6px 12px;border-radius:20px;font-size:14px;font-weight:800;color:#1D4ED8;box-shadow:0 2px 8px rgba(0,0,0,.25)">${prd.emoji} ${prd.ko} ${suf}</div><div style="position:absolute;bottom:0;left:0;right:0;padding:20px 24px;background:linear-gradient(to top,rgba(0,0,0,.8),transparent)"><span style="font-size:22px;font-weight:800;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.5);display:block;line-height:1.3">${emd} ${isRemoval?'매장 철거':prd.ko+' 설치'}</span><span style="font-size:14px;color:rgba(255,255,255,.9);margin-top:4px;display:block">📍 ${full} · 무료 견적 · <span class="tel-no">☎ 010-9876-8282</span></span></div></div>
  <div class="meta"><span class="badge" style="background:${prd.color}">${prd.emoji} ${prd.ko} ${suf}</span><span>${ds} 기준</span><span>📍 ${full}</span></div>
  <h1>${pkf([
  `${emd} ${prd.ko} 완벽 가이드 — 무료 견적·${isRemoval?'정찰제·원상복구 보장':'빠른 설치·A/S 보장'}`,
@@ -2218,8 +2218,8 @@ ${CSS}
  ],h,[
  `${emd} ${prd.ko} 완벽 가이드 — 무료 견적·${isRemoval?'원상복구 안내':'빠른 설치·A/S 보장'}`,
  `${emd} ${prd.ko} ${suf} — ${isRemoval?'정밀 분석·원상복구':prodKey==='cctv'?'무료 견적·전문 시공':'설치비 무료·빠른 설치'}`,
- `${sigungu} ${emd} ${prd.ko} ${suf} 전문 — ${isRemoval?'폐기물 적법 처리까지':'A/S 지원'}`,
- `${emd} ${prd.ko} ${isRemoval?'철거':'도입'} 가이드 — ${sido} ${sigungu} 전문 업체`,
+ `${sigungu} ${emd} ${isRemoval?'철거 전문':prd.ko+' '+suf+' 전문'} — ${isRemoval?'폐기물 적법 처리까지':'A/S 지원'}`,
+ `${emd} ${isRemoval?'철거':prd.ko+' 도입'} 가이드 — ${sido} ${sigungu} 전문 업체`,
  `${emd} 매장 ${prd.ko} ${suf} — ${isRemoval?'전문 엔지니어팀':'무료 견적·빠른 시공'}`
  ])}</h1>
  <div class="intro">${pkf([
@@ -2293,7 +2293,7 @@ ${(()=>{
 </div>
 ${guideRel(prodKey,slug+"/"+prodKey)}
 ${makeSiteFooter()}
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"올페이스토어","url":"${canon}","logo":"https://raw.githubusercontent.com/dandylsk80/allpaystore/main/images/logo.png","image":"${photoUrl}","telephone":"+82-10-9876-8282","description":"${full} ${prd.ko} ${suf} 전문업체. ${isRemoval?'원상복구·폐기물 적법처리':'설치비 무료·빠른 설치·A/S 지원'}","address":{"@type":"PostalAddress","addressCountry":"KR","addressRegion":"${sido}","addressLocality":"${sigungu}","streetAddress":"${emd}"},"areaServed":{"@type":"Place","name":"${full}"},"makesOffer":{"@type":"Offer","name":"${emd} ${prd.ko} ${suf}","description":"${full} ${prd.ko} ${suf}, 무료 견적 010-9876-8282"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"올페이스토어","url":"${canon}","logo":"https://raw.githubusercontent.com/dandylsk80/allpaystore/main/images/logo.png","image":"${photoUrl}","telephone":"+82-10-9876-8282","description":"${full} ${prd.ko} ${isRemoval?'전문업체':suf+' 전문업체'}. ${isRemoval?'원상복구·폐기물 적법처리':'설치비 무료·빠른 설치·A/S 지원'}","address":{"@type":"PostalAddress","addressCountry":"KR","addressRegion":"${sido}","addressLocality":"${sigungu}","streetAddress":"${emd}"},"areaServed":{"@type":"Place","name":"${full}"},"makesOffer":{"@type":"Offer","name":"${emd} ${prd.ko} ${suf}","description":"${full} ${prd.ko} ${suf}, 무료 견적 010-9876-8282"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","serviceType":"${prd.ko} ${suf}","provider":{"@type":"LocalBusiness","name":"올페이스토어","telephone":"+82-10-9876-8282"},"areaServed":{"@type":"Place","name":"${full}"},"name":"${emd} ${prd.ko} ${suf}","description":"${full}에서 ${prd.ko} ${J(suf,"을","를")} ${isRemoval?'정밀 분석·원상복구까지 책임':'설치비 무료·빠른 설치·A/S까지 책임'}집니다."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"${ldq(fq1)}","acceptedAnswer":{"@type":"Answer","text":"${ldq(fa1)}"}},{"@type":"Question","name":"${ldq(fq2)}","acceptedAnswer":{"@type":"Answer","text":"${ldq(fa2)}"}},{"@type":"Question","name":"${ldq(fq3)}","acceptedAnswer":{"@type":"Answer","text":"${ldq(fa3)}"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"${emd} ${prd.ko} ${suf} - ${full}","datePublished":"${iso}","dateModified":"${iso}","author":{"@type":"Organization","name":"올페이스토어"},"publisher":{"@type":"Organization","name":"올페이스토어","logo":{"@type":"ImageObject","url":"https://raw.githubusercontent.com/dandylsk80/allpaystore/main/images/logo.png"}},"image":"${photoUrl}","mainEntityOfPage":"${canon}","articleSection":"${prd.ko}","about":{"@type":"Place","name":"${full}"}}</script>
