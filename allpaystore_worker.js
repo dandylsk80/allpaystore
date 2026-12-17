@@ -2705,6 +2705,14 @@ ul.ck li::before{content:'✅';position:absolute;left:0}
 /* 2026-12-18 [134] 휴대폰: 떠 있는 버튼(44px, 오른쪽 4px)이 본문 글자를 가리지 않게 본문 오른쪽에 버튼 자리 52px 를 비운다. PC 는 그대로 */
 @media(max-width:768px){.fl-wrap{right:4px}.fl-wrap a{width:44px;height:44px}.wrap,.ct-wrap,.gf-in{padding-right:52px!important}}
 @media(max-width:400px){.wrap .tbl .nw{white-space:normal!important}}
+/* 2026-12-18 [134] 검수 회귀: 본문이 좁아지면 2:1 고정 그림 띠 안 글씨가 위로 잘리거나 꼬리표와 겹친다 → 휴대폰에서는 그림 띠 높이가 글씨만큼 늘어나게(그림은 뒤에 깔림) */
+@media(max-width:768px){
+ .wrap .thumb,.wrap div[style*="aspect-ratio:2/1"][style*="border-radius"]{aspect-ratio:auto!important;min-height:calc((100vw - 70px)/2);display:flex!important;flex-direction:column;justify-content:flex-end;word-break:keep-all;overflow-wrap:break-word}
+ .wrap .thumb>img,.wrap div[style*="aspect-ratio:2/1"][style*="border-radius"]>img{position:absolute!important;top:0;left:0;height:100%!important}
+ .wrap .thumb>div:last-child[style*="bottom:0"],.wrap div[style*="aspect-ratio:2/1"][style*="border-radius"]>div:last-child[style*="bottom:0"]{position:relative!important;margin-top:auto}
+ .wrap div[style*="aspect-ratio:2/1"][style*="border-radius"]>div:last-child[style*="inset:0"],.wrap div[style*="aspect-ratio:2/1"][style*="border-radius"]>div:last-child[style*="height:100%"]{position:relative!important;flex:1 0 auto;height:auto!important}
+ .wrap .thumb:has(>[style*="top:14px"]),.wrap div[style*="aspect-ratio:2/1"][style*="border-radius"]:has(>[style*="top:14px"]){padding-top:50px}
+}
 .cta-sms{display:inline-block;background:#3B82F6!important;color:#fff!important;padding:14px 28px;border-radius:12px;font-size:16px;font-weight:700;white-space:nowrap;margin:4px;border:none}
 @media(max-width:768px){
  .gnb-nav{display:none}
