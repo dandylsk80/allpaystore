@@ -1833,7 +1833,7 @@ function makeProductBlog(sido,sigungu,emd,slug,prodKey){
  <tr><td>결제 방식</td><td>IC·마그네틱</td><td>IC·NFC·QR</td><td class="hi">IC·NFC·QR·간편결제 전부</td></tr>
  <tr><td>설치 위치</td><td>고정 카운터</td><td>테이블·배달 이동</td><td class="hi">어디서든 가능</td></tr>
  <tr><td>설치비</td><td>${pkf(["별도 문의","매장별 상이","견적 필요"],h,["무료","무료","무료"])}</td><td>${pkf(["별도 문의","매장별 상이","견적 필요"],h2,["무료","무료","무료"])}</td><td class="hi">${pkf(["별도 문의","맞춤 견적","무료 상담"],h,["무료","무료","무료"])}</td></tr>
- <tr><td>요금</td><td class="hi">유선 월 9,900원</td><td class="hi">무선 90,000원·<span class="nw">110,000원(1회)</span></td><td class="hi">상담 때 안내</td></tr>
+ <tr><td>요금</td><td class="hi">유선 <span class="nw">월 9,900원</span></td><td class="hi">무선 90,000원·<span class="nw">110,000원(1회)</span></td><td class="hi">상담 때 안내</td></tr>
  <tr><td>포스 연동</td><td>별도 필요</td><td>일부 지원</td><td class="hi">기본 내장</td></tr>
  <tr><td>${emd} 추천</td><td>${pk(['소형 매장','구멍가게·슈퍼','1인 매장'],h2)}</td><td>${pk(['배달·테이블','이동매장·출장','카페·음식점'],h2)}</td><td class="hi">${pk(['카페·식당·마트','편의점·병원','뷰티샵·학원'],h2)}</td></tr>
  </tbody>
@@ -2158,7 +2158,7 @@ function makeProductBlog(sido,sigungu,emd,slug,prodKey){
   sigungu+' '+emd+' 인테리어 철거 견적 안내',
   emd+' 사무실·가게 철거 및 원상복구'
  ]:[
-  emd+' '+prd.ko+' '+suf+' 업체 — 무료 견적·방문 '+suf,
+  emd+' '+prd.ko+' '+suf+' 업체 — 견적 무료·방문 '+suf,
   sigungu+' '+emd+' '+prd.ko+' '+suf+' 비용·상담',
   emd+' 가게 '+prd.ko+' '+suf+', 이렇게 진행됩니다',
   emd+' '+(typeof p!=='undefined'&&p&&p.biz&&p.biz[0]?p.biz[0]+' ':'')+prd.ko+' '+suf+' 문의',
@@ -2210,17 +2210,17 @@ ${CSS}
  <div class="thumb" style="position:relative;border-radius:12px;overflow:hidden;background:#f3f4f6"><img src="${photoUrl}" alt="${emd} ${prd.ko} ${suf} 올페이스토어" width="1200" height="500" loading="eager" style="width:100%;height:100%;object-fit:cover;display:block" referrerpolicy="no-referrer"><div style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,.95);padding:6px 12px;border-radius:20px;font-size:14px;font-weight:800;color:#1D4ED8;box-shadow:0 2px 8px rgba(0,0,0,.25)">${prd.emoji} ${prd.ko} ${suf}</div><div style="position:absolute;bottom:0;left:0;right:0;padding:20px 24px;background:linear-gradient(to top,rgba(0,0,0,.8),transparent)"><span style="font-size:22px;font-weight:800;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.5);display:block;line-height:1.3">${emd} ${isRemoval?'매장 철거':prd.ko+' 설치'}</span><span style="font-size:14px;color:rgba(255,255,255,.9);margin-top:4px;display:block">📍 ${full} · 무료 견적 · <span class="tel-no">☎ 010-9876-8282</span></span></div></div>
  <div class="meta"><span class="badge" style="background:${prd.color};color:#fff">${prd.emoji} ${prd.ko} ${suf}</span><span>${ds} 기준</span><span>📍 ${full}</span></div>
  <h1>${pkf([
- `${emd} ${prd.ko} 완벽 가이드 — 무료 견적·${isRemoval?'정찰제·원상복구 보장':'빠른 설치·A/S 보장'}`,
- `${emd} ${prd.ko} ${suf} — ${isRemoval?'정밀 분석·정찰제·원상복구':prodKey==='cctv'?'무료 견적·전문 시공':'설치비 무료·빠른 설치'}`,
+ `${emd} ${prd.ko} 완벽 가이드 — 견적 무료·${isRemoval?'정찰제·원상복구 보장':'빠른 설치·A/S 보장'}`,
+ `${emd} ${prd.ko} ${suf} — ${isRemoval?'정밀 분석·정찰제·원상복구':prodKey==='cctv'?'견적 무료·전문 시공':'설치비 무료·빠른 설치'}`,
  `${sigungu} ${emd} ${prd.ko} ${suf} 전문 — ${isRemoval?'폐기물 적법 처리까지':'A/S 지원'}`,
  `${emd} ${prd.ko} ${isRemoval?'철거':'도입'} 가이드 — ${sido} ${sigungu} 전문 업체`,
- `${emd} 매장 ${prd.ko} ${suf} — ${isRemoval?'전문 엔지니어팀':'무료 견적·빠른 시공'}`
+ `${emd} 매장 ${prd.ko} ${suf} — ${isRemoval?'전문 엔지니어팀':'견적 무료·빠른 시공'}`
  ],h,[
- `${emd} ${prd.ko} 완벽 가이드 — 무료 견적·${isRemoval?'원상복구 안내':'빠른 설치·A/S 보장'}`,
- `${emd} ${prd.ko} ${suf} — ${isRemoval?'정밀 분석·원상복구':prodKey==='cctv'?'무료 견적·전문 시공':'설치비 무료·빠른 설치'}`,
+ `${emd} ${prd.ko} 완벽 가이드 — 견적 무료·${isRemoval?'원상복구 안내':'빠른 설치·A/S 보장'}`,
+ `${emd} ${prd.ko} ${suf} — ${isRemoval?'정밀 분석·원상복구':prodKey==='cctv'?'견적 무료·전문 시공':'설치비 무료·빠른 설치'}`,
  `${sigungu} ${emd} ${isRemoval?'철거 전문':prd.ko+' '+suf+' 전문'} — ${isRemoval?'폐기물 적법 처리까지':'A/S 지원'}`,
  `${emd} ${isRemoval?'철거':prd.ko+' 도입'} 가이드 — ${sido} ${sigungu} 전문 업체`,
- `${emd} 매장 ${prd.ko} ${suf} — ${isRemoval?'전문 엔지니어팀':'무료 견적·빠른 시공'}`
+ `${emd} 매장 ${prd.ko} ${suf} — ${isRemoval?'전문 엔지니어팀':'견적 무료·빠른 시공'}`
  ])}</h1>
  <div class="intro"><strong>${prodKey==='card'?pk([`${emd} 카드단말기는 설치비 무료이고, 유선은 월 9,900원, 무선은 90,000원 또는 110,000원(1회 구매)이며 임대료·관리비는 0원입니다.`,`가격부터 말씀드리면 ${emd}에서도 설치비는 무료, 유선 단말기 월 9,900원, 무선 단말기 90,000원·110,000원(한 번 구매), 임대료·관리비 0원입니다.`,`${emd} 매장 기준으로 설치비는 무료이고, 단말기는 유선 월 9,900원 또는 무선 90,000원·110,000원(1회)입니다. 임대료와 관리비는 0원입니다.`],h2+7):isRemoval?pk([`${emd} 철거 견적은 매장 면적과 구조를 확인한 뒤 안내합니다.`,`철거 비용은 ${emd} 현장의 면적과 구조를 본 뒤 견적으로 안내합니다.`,`${emd} 매장 철거는 현장 확인 후 견적을 드립니다.`],h2+7):pk([`${emd} ${prd.ko} 설치비는 무료이고, 기기 요금은 매장 구성에 맞춰 상담 견적으로 안내합니다.`,`설치비는 무료이며, ${prd.ko} 기기 요금은 대수와 기능에 따라 달라 상담 견적으로 안내합니다.`,`${emd} 매장의 ${prd.ko} 설치비는 무료입니다. 기기 요금은 상담 견적으로 안내합니다.`],h2+7)}</strong> ${pkf([
  `<strong>${full}</strong>에서 ${J(isRemoval?'매장·사무실·가게 철거':prd.ko+' '+suf,"을","를")} 고민하고 계신가요? 올페이스토어는 ${emd} 전 지역을 직접 방문해 <strong>무료 견적부터 ${isRemoval?'철거 시공, 원상복구까지':'빠른 설치, A/S까지'}</strong> 책임집니다.`,
@@ -2251,7 +2251,7 @@ ${CSS}
  <div class="faq"><div class="faq-q">Q. ${fq3}</div><div class="faq-a">${fa3}</div></div>
  ${isRemoval?'<h2 style="font-size:18px;font-weight:800;margin:32px 0 12px">📚 철거 가이드</h2><div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:24px">'+GUIDE_KW.filter((_,i)=>i%4===Math.abs(h)%4).slice(0,20).map(k=>'<a href="/guide/'+encodeURIComponent(k)+'/" style="display:inline-block;padding:4px 9px;background:#f3f4f6;border-radius:5px;font-size:14px;color:#374151;text-decoration:none">'+k+'</a>').join('')+'<a href="/guide/" style="display:inline-block;padding:4px 9px;background:#991B1B;border-radius:5px;font-size:14px;color:#fff;text-decoration:none">전체 보기</a></div>':''}
  <div class="cta">
- <h3>${prd.emoji} ${emd} ${prd.ko} 견적 무료 받기</h3>
+ <h3>${prd.emoji} ${emd} ${prd.ko} 견적 받기 (견적 무료)</h3>
  <p>${isRemoval?`${full} 매장·사무실·가게 철거를 전문 엔지니어팀이 책임집니다.<br>정밀 현장 분석 · 원상복구 · 폐기물 적법 처리`:`${full} 매장에 딱 맞는 ${J(prd.ko,"을","를")} 전문가가 직접 추천해 드립니다.<br>카드단말기 · 포스기 · 키오스크 · 테이블오더 통합 상담`}</p>
  <a href="tel:01098768282" class="cta-main">📞 010-9876-8282</a><span class="telt ctat">📞 010-9876-8282</span>
  <a href="sms:01098768282" class="cta-sms">📱 문자상담</a>
@@ -3160,7 +3160,7 @@ ${prodKey==='card'?'<title>카드단말기 가격·설치 — 유선 월 9,900�
 ${CSS}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XGGYRJLGYL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());gtag(\'config\',\'G-XGGYRJLGYL\');document.addEventListener(\'click\',function(e){var t=e.target.closest(\'a\');if(!t)return;var c=t.className||\'\';var p={page_path:location.pathname,page_title:document.title};if(c.indexOf(\'fl-tel\')>=0||c.indexOf(\'cta-main\')>=0||c.indexOf(\'tel-btn\')>=0)gtag(\'event\',\'click_tel\',p);else if(c.indexOf(\'fl-sms\')>=0||c.indexOf(\'cta-sms\')>=0)gtag(\'event\',\'click_sms\',p);else if(c.indexOf(\'fl-chat\')>=0||c.indexOf(\'cta-sub\')>=0)gtag(\'event\',\'click_chat\',p);});</script><script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script><script type="text/javascript">if(!wcs_add) var wcs_add = {};wcs_add["wa"] = "2dfadda902e10c";if(window.wcs) {wcs_do();}</script></head><body>
 <nav class="gnb"><div class="gnb-in"><a href="/" class="logo"><img src="/images/logo.png" alt="올페이스토어" style="height:24px"><span>올페이스토어</span></a><div class="gnb-nav"><a href="/#find-sec">지역별 설치</a><a href="/product/">제품 안내</a><a href="/biz/">업종별</a><a href="/contact/" style="color:#111;font-weight:800">문의하기</a></div><a href="tel:01098768282" class="tel-btn">📞<span class="btn-tx"> 010-9876-8282</span></a><span class="telt htel">📞 010-9876-8282</span></div></nav>
-<div class="wrap" style="padding-top:28px">
+<div class="wrap pprod" style="padding-top:28px"><style>/* 제품 쪽 표 — 휴대폰에서 낱말·금액 중간 끊김 방지 */.pprod .tbl{word-break:keep-all;overflow-wrap:break-word}</style>
  ${crumbHtmlPL}
  <div style="width:100%;aspect-ratio:2/1;border-radius:16px;position:relative;overflow:hidden;margin-bottom:24px">
  <img src="${photo}" alt="${prd.ko} ${suf}" width="1200" height="500" style="width:100%;height:100%;object-fit:cover;display:block">
@@ -3175,7 +3175,7 @@ ${CSS}
  <p style="font-size:15px;color:#555;line-height:1.8;margin-bottom:32px">${pd.d}</p>
  ${prodKey==='card'?`<h2>📋 유선(월 요금) vs 무선(1회 구매) 비교</h2>
  <table class="tbl"><thead><tr><th>구분</th><th>유선 카드단말기</th><th>무선 카드단말기</th></tr></thead><tbody>
- <tr><td>요금 방식</td><td>월 9,900원</td><td>1회 구매 90,000원·110,000원</td></tr>
+ <tr><td>요금 방식</td><td><span class="nw">월 9,900원</span></td><td>1회 구매 <span class="nw">90,000원·</span><wbr><span class="nw">110,000원</span></td></tr>
  <tr><td>설치비</td><td>무료</td><td>무료</td></tr>
  <tr><td>임대료·관리비</td><td>0원</td><td>0원</td></tr>
  <tr><td>카드 결제 수수료</td><td colspan="2">카드사·VAN 기준대로 별도</td></tr>
@@ -3263,7 +3263,7 @@ ${guideAsk(prodKey)}
  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px">${regionBtns}</div>
  ${prodKey==='removal'?'<h2 style="font-size:20px;font-weight:800;margin-bottom:16px">📚 철거·원상복구·폐업 가이드</h2><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:32px">'+GUIDE_KW.slice(0,60).map(k=>'<a href="/guide/'+encodeURIComponent(k)+'/" style="display:inline-block;padding:5px 10px;background:#f3f4f6;border-radius:6px;font-size:12px;color:#374151;text-decoration:none">'+k+'</a>').join('')+'<a href="/guide/" style="display:inline-block;padding:5px 10px;background:#991B1B;border-radius:6px;font-size:12px;color:#fff;text-decoration:none">전체 보기 →</a></div>':''}
  <div class="cta">
- <h3>${prd.emoji} ${prd.ko} 견적 무료 받기</h3>
+ <h3>${prd.emoji} ${prd.ko} 견적 받기 (견적 무료)</h3>
  <p>전국 어디서든 ${prd.ko} ${J(suf,"을","를")} 전문가가 책임집니다.</p>
  <a href="tel:01098768282" class="cta-main">📞 010-9876-8282</a><span class="telt ctat">📞 010-9876-8282</span>
  <a href="sms:01098768282" class="cta-sms">📱 문자상담</a>
@@ -3401,7 +3401,7 @@ ${CSS}
  <p style="font-size:14px;color:#888;margin-bottom:16px">시군구를 선택하면 읍면동별 ${prd.ko} ${suf} 가이드를 확인할 수 있습니다.</p>
  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px">${sgCards}</div>
  <div class="cta">
- <h3>${prd.emoji} ${short} ${prd.ko} 견적 무료 받기</h3>
+ <h3>${prd.emoji} ${short} ${prd.ko} 견적 받기 (견적 무료)</h3>
  <p>${sidoName} ${prd.ko} ${J(suf,"을","를")} 전문가가 책임집니다.</p>
  <a href="tel:01098768282" class="cta-main">📞 010-9876-8282</a><span class="telt ctat">📞 010-9876-8282</span>
  <a href="sms:01098768282" class="cta-sms">📱 문자상담</a>
@@ -3533,7 +3533,7 @@ ${CSS}
  <p style="font-size:14px;color:#888;margin-bottom:16px">읍면동을 선택하면 상세 ${prd.ko} ${suf} 가이드를 확인할 수 있습니다.</p>
  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px">${dongCards}</div>
  <div class="cta">
- <h3>${prd.emoji} ${sgName} ${prd.ko} 견적 무료 받기</h3>
+ <h3>${prd.emoji} ${sgName} ${prd.ko} 견적 받기 (견적 무료)</h3>
  <p>${sgName} ${prd.ko} ${J(suf,"을","를")} 전문가가 책임집니다.</p>
  <a href="tel:01098768282" class="cta-main">📞 010-9876-8282</a><span class="telt ctat">📞 010-9876-8282</span>
  <a href="sms:01098768282" class="cta-sms">📱 문자상담</a>
@@ -4479,7 +4479,7 @@ function pagePost(p) {
   const inner = '<div style="font-size:12px;color:#999;margin-bottom:10px"><a href="/">홈</a> › <a href="/post/">단말기 정보</a> › ' + t + '</div>'
     + '<h1 style="font-size:26px;font-weight:900;color:#111;line-height:1.35">' + t + '</h1>'
     + postArticle(p)
-    + '<div class="cta" style="margin-top:32px"><h3>📞 무료 견적 받기</h3><p>매장에 맞는 장비를 전문가가 직접 추천해 드립니다.</p>'
+    + '<div class="cta" style="margin-top:32px"><h3>📞 견적 받기 (견적 무료)</h3><p>매장에 맞는 장비를 전문가가 직접 추천해 드립니다.</p>'
     + '<a href="tel:01098768282" class="cta-main">📞 010-9876-8282</a><span class="telt ctat">📞 010-9876-8282</span> <a href="sms:01098768282" class="cta-sms">📱 문자상담</a> <a href="/contact/" class="cta-sub">💬 상담 문의</a></div>'
     + '<p style="margin-top:24px;font-size:13px"><a href="/post/" style="color:#1D4ED8;font-weight:700">단말기 정보 전체 보기</a></p>';
   return postWrap(t + ' | 올페이스토어', postEsc(p.summary || p.title), '/post/' + p.slug + '/', inner);
@@ -4493,7 +4493,7 @@ function getRSS() {
  let items=postRssXml();
  items+=`<item><title>올페이스토어 — 카드단말기·포스기·키오스크 전국 설치</title><link>${base}/</link><description>전국 5,000개 읍면동 매장 설비 설치 전문. 무료 견적, 빠른 설치.</description><pubDate>${now}</pubDate></item>`;
  items+=`<item><title>새 소식 — 최근 추가된 안내 페이지 | 올페이스토어</title><link>${base}/new/</link><description>올페이스토어에 최근 추가된 안내 페이지와 결제 가이드 모음</description><pubDate>${now}</pubDate></item>`;
- items+=`<item><title>상담 문의 | 올페이스토어</title><link>${base}/contact/</link><description>카드단말기·포스기·키오스크·테이블오더·매장 철거 무료 견적 문의</description><pubDate>${now}</pubDate></item>`;
+ items+=`<item><title>상담 문의 | 올페이스토어</title><link>${base}/contact/</link><description>카드단말기·포스기·키오스크·테이블오더·매장 철거 견적 무료 문의</description><pubDate>${now}</pubDate></item>`;
  prodSlugs.forEach(p=>{items+=`<item><title>${PRODUCTS[p].ko} 설치 안내 | 올페이스토어</title><link>${base}/product/${p}/</link><description>${PRODUCTS[p].ko} 전국 설치 전문. 무료 견적, 빠른 설치.</description><pubDate>${now}</pubDate></item>`;});
  sidoSlugs.forEach(s=>{const n=SIDO_NAMES[S.indexOf(s)]||s;items+=`<item><title>${n} ${Object.values(PRODUCTS).map(v=>v.ko).slice(0,3).join('·')} 설치 | 올페이스토어</title><link>${base}/blog/${s}/</link><description>${n} 전 지역 카드단말기·포스기·키오스크 직접 방문 설치</description><pubDate>${now}</pubDate></item>`;});
  const sgSet=new Set();RK().filter(k=>k.split('/').length===3).forEach(k=>{sgSet.add(k.split('/').slice(0,2).join('/'));});
@@ -5702,7 +5702,7 @@ function catPick(b){
  <div class="rm-item"><div class="rm-q"><b>합리적 정찰제</b><span>+</span></div><div class="rm-a">현장 분석 후 견적을 확정하며, 추가 비용 없는 정찰제로 운영합니다. 견적 대비 추가 청구가 없습니다.</div></div>
  <div class="rm-item"><div class="rm-q"><b>사후 책임</b><span>+</span></div><div class="rm-a">철거 완료 후 하자가 발견되면 무상으로 보수합니다. 시공 보증서를 발급해드립니다.</div></div>
  </div>
- <a href="/contact/?product=removal" class="sc-btn" style="background:#DC2626;margin-top:24px">🔨 철거 무료 견적 받기</a>
+ <a href="/contact/?product=removal" class="sc-btn" style="background:#DC2626;margin-top:24px">🔨 철거 견적 받기 (견적 무료)</a>
  </div>
  </div>
 </section>
@@ -5987,9 +5987,9 @@ function makeContactPage(){
 <meta charset="UTF-8"><meta property="og:site_name" content="올페이스토어"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <title>상담 문의 | 올페이스토어</title>
-<meta name="description" content="올페이스토어 상담 문의. 카드단말기·포스기·키오스크·테이블오더·매장 철거 무료 견적. ☎ 010-9876-8282">
+<meta name="description" content="올페이스토어 상담 문의. 카드단말기·포스기·키오스크·테이블오더·매장 철거 견적 무료. ☎ 010-9876-8282">
 <meta property="og:title" content="상담 문의 | 올페이스토어">
-<meta property="og:description" content="카드단말기·포스기·키오스크·테이블오더·매장 철거 무료 견적">
+<meta property="og:description" content="카드단말기·포스기·키오스크·테이블오더·매장 철거 견적 무료">
 <meta property="og:type" content="website">
 <meta property="og:image" content="${ogImg('home')}">
 <meta property="og:image:width" content="1200">
@@ -6704,7 +6704,7 @@ if(path==='/biz/card'){
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><title>전체 목록 | 올페이스토어</title><meta name="description" content="올페이스토어 제품 안내 - 카드단말기·포스기·키오스크·테이블오더·자동판매기·매장철거 전국 설치 전문. 무료 견적 ☎ 010-9876-8282"><meta property="og:title" content="전체 목록 | 올페이스토어"><meta property="og:description" content="카드단말기·포스기·키오스크·테이블오더·자동판매기·매장철거 전국 설치 전문"><meta property="og:type" content="website"><meta property="og:image" content="${ogImg('home')}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://allpaystore.com/list"><link rel="canonical" href="https://allpaystore.com/list">${CSS}<script async src="https://www.googletagmanager.com/gtag/js?id=G-XGGYRJLGYL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());gtag(\'config\',\'G-XGGYRJLGYL\');document.addEventListener(\'click\',function(e){var t=e.target.closest(\'a\');if(!t)return;var c=t.className||\'\';var p={page_path:location.pathname,page_title:document.title};if(c.indexOf(\'fl-tel\')>=0||c.indexOf(\'cta-main\')>=0||c.indexOf(\'tel-btn\')>=0)gtag(\'event\',\'click_tel\',p);else if(c.indexOf(\'fl-sms\')>=0||c.indexOf(\'cta-sms\')>=0)gtag(\'event\',\'click_sms\',p);else if(c.indexOf(\'fl-chat\')>=0||c.indexOf(\'cta-sub\')>=0)gtag(\'event\',\'click_chat\',p);});</script><script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script><script type="text/javascript">if(!wcs_add) var wcs_add = {};wcs_add["wa"] = "2dfadda902e10c";if(window.wcs) {wcs_do();}</script></head><body>
 <nav class="gnb"><div class="gnb-in"><a href="/" class="logo"><img src="/images/logo.png" alt="올페이스토어" style="height:24px"><span>올페이스토어</span></a><div class="gnb-nav"><a href="/#find-sec">지역별 설치</a><a href="/product/" style="color:#111;font-weight:800">제품 안내</a><a href="/biz/">업종별</a><a href="/contact/" style="color:#111;font-weight:800">문의하기</a></div><a href="tel:01098768282" class="tel-btn">📞<span class="btn-tx"> 010-9876-8282</span></a><span class="telt htel">📞 010-9876-8282</span></div></nav>
 <div class="wrap" style="padding-top:28px"><h1 style="font-size:28px;font-weight:900;color:#111;margin-bottom:12px">📑 전체 목록</h1><p style="font-size:15px;color:#666;margin-bottom:24px">올페이스토어의 제품·업종·지역 페이지를 한곳에 모았습니다. 전국 읍·면·동 단위 설치 안내는 <a href="/blog/" style="color:#1d4ed8;font-weight:700">전국 지역 전체</a>에서 볼 수 있습니다.</p><h2 style="font-size:17px;font-weight:900;color:#111;margin:24px 0 10px">주요 페이지</h2><div style="margin-bottom:18px">${mainLinks}</div><h2 style="font-size:17px;font-weight:900;color:#111;margin:24px 0 10px">제품</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px">${prodLinks}<a href="/franchise/" class="pd-card"><span class="pd-ic">🏪</span><span class="pd-name">프랜차이즈</span></a></div><h2 style="font-size:17px;font-weight:900;color:#111;margin:24px 0 10px">제품별 안내</h2><div style="margin-bottom:28px">${landLinks}</div><h2 style="font-size:17px;font-weight:900;color:#111;margin:24px 0 10px">지역별 (시 · 도)</h2><div style="margin-bottom:28px">${regionLinks}</div><script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"CollectionPage","name":"전체 목록","url":"https://allpaystore.com/list","isPartOf":{"@type":"WebSite","name":"올페이스토어","url":"https://allpaystore.com/"}})}<\/script>
-<div class="cta"><h3>📞 무료 견적 받기</h3><p>매장에 딱 맞는 장비를 전문가가 직접 추천해 드립니다.</p><a href="tel:01098768282" class="cta-main">📞 010-9876-8282</a><span class="telt ctat">📞 010-9876-8282</span> <a href="sms:01098768282" class="cta-sms">📱 문자상담</a> <a href="/contact/" class="cta-sub">💬 상담 문의</a></div></div>${makeSiteFooter()}<div class="fl-wrap">
+<div class="cta"><h3>📞 견적 받기 (견적 무료)</h3><p>매장에 딱 맞는 장비를 전문가가 직접 추천해 드립니다.</p><a href="tel:01098768282" class="cta-main">📞 010-9876-8282</a><span class="telt ctat">📞 010-9876-8282</span> <a href="sms:01098768282" class="cta-sms">📱 문자상담</a> <a href="/contact/" class="cta-sub">💬 상담 문의</a></div></div>${makeSiteFooter()}<div class="fl-wrap">
  <a href="tel:01098768282" class="fl-tel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5 19.79 19.79 0 01.22 2.84 2 2 0 012.18 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.15a16 16 0 006.94 6.94l1.41-1.41a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></a><span class="telt fabt">📞 010-9876-8282</span><a href="sms:01098768282" class="fl-sms"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/><line x1="8" y1="11" x2="8" y2="11.01"/><line x1="12" y1="11" x2="12" y2="11.01"/><line x1="16" y1="11" x2="16" y2="11.01"/></svg></a>
  <a href="/contact/" class="fl-chat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></a>
 </div>
@@ -6776,7 +6776,7 @@ if(path==='/product'){
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><title>제품 안내 | 올페이스토어</title><meta name="description" content="올페이스토어 제품 안내 - 카드단말기·포스기·키오스크·테이블오더·자동판매기·매장철거 전국 설치 전문. 무료 견적 ☎ 010-9876-8282"><meta property="og:title" content="제품 안내 | 올페이스토어"><meta property="og:description" content="카드단말기·포스기·키오스크·테이블오더·자동판매기·매장철거 전국 설치 전문"><meta property="og:type" content="website"><meta property="og:image" content="${ogImg('home')}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://allpaystore.com/product/"><link rel="canonical" href="https://allpaystore.com/product/">${CSS}<script async src="https://www.googletagmanager.com/gtag/js?id=G-XGGYRJLGYL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());gtag(\'config\',\'G-XGGYRJLGYL\');document.addEventListener(\'click\',function(e){var t=e.target.closest(\'a\');if(!t)return;var c=t.className||\'\';var p={page_path:location.pathname,page_title:document.title};if(c.indexOf(\'fl-tel\')>=0||c.indexOf(\'cta-main\')>=0||c.indexOf(\'tel-btn\')>=0)gtag(\'event\',\'click_tel\',p);else if(c.indexOf(\'fl-sms\')>=0||c.indexOf(\'cta-sms\')>=0)gtag(\'event\',\'click_sms\',p);else if(c.indexOf(\'fl-chat\')>=0||c.indexOf(\'cta-sub\')>=0)gtag(\'event\',\'click_chat\',p);});</script><script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script><script type="text/javascript">if(!wcs_add) var wcs_add = {};wcs_add["wa"] = "2dfadda902e10c";if(window.wcs) {wcs_do();}</script></head><body>
 <nav class="gnb"><div class="gnb-in"><a href="/" class="logo"><img src="/images/logo.png" alt="올페이스토어" style="height:24px"><span>올페이스토어</span></a><div class="gnb-nav"><a href="/#find-sec">지역별 설치</a><a href="/product/" style="color:#111;font-weight:800">제품 안내</a><a href="/biz/">업종별</a><a href="/contact/" style="color:#111;font-weight:800">문의하기</a></div><a href="tel:01098768282" class="tel-btn">📞<span class="btn-tx"> 010-9876-8282</span></a><span class="telt htel">📞 010-9876-8282</span></div></nav>
 <div class="wrap" style="padding-top:28px"><h1 style="font-size:28px;font-weight:900;color:#111;margin-bottom:24px">📦 제품 안내</h1><p style="font-size:15px;color:#666;margin-bottom:32px">매장에 필요한 장비를 선택하세요</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:40px">${prodLinks}<a href="/franchise/" class="pd-card"><span class="pd-ic">🏪</span><span class="pd-name">프랜차이즈</span></a></div>
-<div class="cta"><h3>📞 무료 견적 받기</h3><p>매장에 딱 맞는 장비를 전문가가 직접 추천해 드립니다.</p><a href="tel:01098768282" class="cta-main">📞 010-9876-8282</a><span class="telt ctat">📞 010-9876-8282</span> <a href="sms:01098768282" class="cta-sms">📱 문자상담</a> <a href="/contact/" class="cta-sub">💬 상담 문의</a></div></div>${makeSiteFooter()}<div class="fl-wrap">
+<div class="cta"><h3>📞 견적 받기 (견적 무료)</h3><p>매장에 딱 맞는 장비를 전문가가 직접 추천해 드립니다.</p><a href="tel:01098768282" class="cta-main">📞 010-9876-8282</a><span class="telt ctat">📞 010-9876-8282</span> <a href="sms:01098768282" class="cta-sms">📱 문자상담</a> <a href="/contact/" class="cta-sub">💬 상담 문의</a></div></div>${makeSiteFooter()}<div class="fl-wrap">
  <a href="tel:01098768282" class="fl-tel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5 19.79 19.79 0 01.22 2.84 2 2 0 012.18 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.15a16 16 0 006.94 6.94l1.41-1.41a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></a><span class="telt fabt">📞 010-9876-8282</span><a href="sms:01098768282" class="fl-sms"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/><line x1="8" y1="11" x2="8" y2="11.01"/><line x1="12" y1="11" x2="12" y2="11.01"/><line x1="16" y1="11" x2="16" y2="11.01"/></svg></a>
  <a href="/contact/" class="fl-chat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></a>
 </div>
