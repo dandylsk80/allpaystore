@@ -556,7 +556,7 @@ function guideAsk(prodKey){
  let h='';
  for(const nm of names){ const gs=GUIDES2.filter(function(g){ return g.product===nm; }); const pickT=function(c){ return gs.find(function(g){ return c.indexOf(g.tail)>=0; }); };
   const items=[pickT(['설치비용','설치 비용','월 비용','월비용']),pickT(['설치','설치 절차','설치절차','배달용'])].filter(Boolean); if(!items.length) continue;
-  h+='<div class="g2ask" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0 22px">'+items.map(function(g){ return '<div style="background:#f8fafc;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px"><h3 style="font-size:16px;font-weight:800;margin:0 0 6px">'+g2esc(g2q(g))+'</h3><p style="font-size:14px;line-height:1.7;margin:0 0 8px">'+g2esc(g.answer)+'</p><a href="'+g2url(g.slug)+'" style="font-size:14px;font-weight:700">자세히 보기 →</a></div>'; }).join('')+'</div>';
+  h+='<div class="g2ask" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0 22px">'+items.map(function(g){ return '<div style="background:#f8fafc;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px"><h3 style="font-size:16px;font-weight:800;margin:0 0 6px">'+g2esc(g2q(g))+'</h3><p style="font-size:14px;line-height:1.7;margin:0 0 8px">'+g2esc((prodKey==='card'&&g.slug==='카드단말기설치비용')?'카드단말기는 설치비가 무료입니다. 유선은 월 9,900원(임대료·관리비 0원), 무선은 90,000원 또는 110,000원(1회 구매)이고, 카드 수수료는 카드사·VAN 기준대로 별도입니다. 아래 자세히 보기에서 견적서의 항목을 읽는 법을 볼 수 있습니다.':g.answer)+'</p><a href="'+g2url(g.slug)+'" style="font-size:14px;font-weight:700">자세히 보기 →</a></div>'; }).join('')+'</div>';
  }
  return h;
 }
@@ -1808,7 +1808,7 @@ function makeProductBlog(sido,sigungu,emd,slug,prodKey){
  const savePct=['15','18','20','22','25'][h2%5];
  const satPct=['93','95','96','97','98'][h%5];
  const installCnt=[40,50,60,70,80,90][h%6];
- const densityWord=p.density==='high'?pk(['유동 인구가 풍부한','상권 경쟁이 치열한','소비력이 높은','번화가 중심의','트렌드에 민감한'],h):p.density==='mid'?pk(['안정적인 상권의','주거·상업 복합형','꾸준한 고정 고객층의','성장하는','다양한 업종이 밀집한'],h):pk(['지역 밀착형','단골 중심의','소규모 상권의','전통 시장 인근의','농촌·면 단위의'],h);
+ const densityWord=p.density==='high'?pk(['유동 인구가 풍부한','경쟁이 치열한','소비력이 높은','번화가 중심의','트렌드에 민감한'],h):p.density==='mid'?pk(['안정적인 소비층의','주거·상업 복합형','꾸준한 고정 고객층의','성장하는','다양한 업종이 밀집한'],h):pk(['동네 밀착형','단골 중심의','소규모 점포 중심의','전통 시장 인근의','농촌·면 단위의'],h);
  const areaDesc=p.isRural?pk([`${J(emd,"은","는")} 농촌·읍면 지역 특성상 단골 고객 비중이 높아 안정적인 장비 운영이 중요합니다.`,`${emd} 지역은 농업·어업 종사자가 많아 계절별 매출 변동에 대응할 수 있는 유연한 장비가 필요합니다.`,`${J(emd,"은","는")} 읍면 단위 소상공인이 밀집한 지역으로, 초기 비용 부담 없는 장비 선택이 핵심입니다.`],h):pk([`${J(emd,"은","는")} ${densityWord} 상권으로 ${bi} 등 다양한 업종이 운영되고 있습니다.`,`${emd} 지역은 ${bi} 등의 매장이 밀집해 있으며, 최신 결제 인프라 도입이 활발합니다.`,`${J(emd,"은","는")} ${sido} ${sigungu}의 핵심 상권 중 하나로, ${bi2} 등 업종에서 디지털 전환이 가속화되고 있습니다.`,`${emd} 상권은 ${bi} 업종 비중이 높으며, 매장 간 경쟁에서 결제 편의성이 차별화 요소로 작용합니다.`,`${sido} ${sigungu} ${J(emd,"은","는")} ${densityWord} 지역으로, 고객 편의를 높이는 스마트 장비 수요가 꾸준히 증가하고 있습니다.`],h);
  const CONTENT={
  card:`
@@ -3156,7 +3156,7 @@ ${prodKey==='card'?'<title>카드단말기 가격·설치 — 유선 월 9,900�
 <meta property="og:url" content="https://allpaystore.com/product/${prodKey}/">
 <link rel="canonical" href="https://allpaystore.com/product/${prodKey}/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"${prd.ko}${aka} ${suf}","description":"${pd.d.slice(0,250).replace(/"/g,'\\"')}","brand":{"@type":"Brand","name":"올페이스토어"},"image":"${ogImg(prodKey)}"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","serviceType":"${prd.ko}${aka} ${suf}","provider":{"@type":"Organization","name":"올페이스토어","telephone":"+82-10-9876-8282","url":"https://allpaystore.com/","logo":"https://allpaystore.com/images/logo.png"},"areaServed":{"@type":"Country","name":"대한민국"},"name":"전국 ${prd.ko}${aka} ${suf}","description":"${pd.t}. ${isR?'정찰제 견적과 폐기물 적법 처리':'설치비 무료·임대료·관리비 0원·전국 출장 무료 견적'}."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","serviceType":"${prd.ko}${aka} ${suf}","provider":{"@type":"Organization","name":"올페이스토어","telephone":"+82-10-9876-8282","url":"https://allpaystore.com/","logo":"https://allpaystore.com/images/logo.png"},"areaServed":{"@type":"Country","name":"대한민국"},"name":"전국 ${prd.ko}${aka} ${suf}","description":"${pd.t}. ${isR?'정찰제 견적과 폐기물 적법 처리':(isC?'설치비 무료·임대료·관리비 0원·전국 출장 무료 견적':prodKey==='vending'?'완전 임대 방식 설치·가격은 상담':'전국 방문 설치·가격은 상담')}."}</script>
 ${CSS}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XGGYRJLGYL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());gtag(\'config\',\'G-XGGYRJLGYL\');document.addEventListener(\'click\',function(e){var t=e.target.closest(\'a\');if(!t)return;var c=t.className||\'\';var p={page_path:location.pathname,page_title:document.title};if(c.indexOf(\'fl-tel\')>=0||c.indexOf(\'cta-main\')>=0||c.indexOf(\'tel-btn\')>=0)gtag(\'event\',\'click_tel\',p);else if(c.indexOf(\'fl-sms\')>=0||c.indexOf(\'cta-sms\')>=0)gtag(\'event\',\'click_sms\',p);else if(c.indexOf(\'fl-chat\')>=0||c.indexOf(\'cta-sub\')>=0)gtag(\'event\',\'click_chat\',p);});</script><script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script><script type="text/javascript">if(!wcs_add) var wcs_add = {};wcs_add["wa"] = "2dfadda902e10c";if(window.wcs) {wcs_do();}</script></head><body>
 <nav class="gnb"><div class="gnb-in"><a href="/" class="logo"><img src="/images/logo.png" alt="올페이스토어" style="height:24px"><span>올페이스토어</span></a><div class="gnb-nav"><a href="/#find-sec">지역별 설치</a><a href="/product/">제품 안내</a><a href="/biz/">업종별</a><a href="/contact/" style="color:#111;font-weight:800">문의하기</a></div><a href="tel:01098768282" class="tel-btn">📞<span class="btn-tx"> 010-9876-8282</span></a><span class="telt htel">📞 010-9876-8282</span></div></nav>
@@ -5154,7 +5154,14 @@ a{text-decoration:none;color:inherit}
  .hd-in{padding:6px 16px}
  .hero-in{grid-template-columns:1fr;gap:32px;text-align:left}
  .hero-h1{font-size:34px;letter-spacing:-1px}
- .hero-card{width:100%}
+ .hero-card{width:100%;padding:22px 20px}
+ /* 2026-12-18 [131] 휴대폰 가격 카드 작은 글씨 10~10.5px → 14px */
+ .hero-card-live{font-size:14px;padding:4px 12px;letter-spacing:0}
+ .hc-sub{font-size:14px;line-height:1.5;word-break:keep-all}
+ .hc-stats{gap:8px}
+ .hc-stat{padding:16px 6px}
+ .hc-lbl{font-size:14px;line-height:1.45;word-break:keep-all;margin-top:8px}
+ .hc-nw{white-space:nowrap}
  .hero-btns{justify-content:flex-start}
  .hero-chips{gap:6px}
  .hero-chip{font-size:11px;padding:5px 10px}
@@ -5333,8 +5340,8 @@ a{text-decoration:none;color:inherit}
  <div class="hero-card-live"><i></i> 공개 가격</div>
  <div class="hc-top"><div class="hc-ic">💳</div><div><div class="hc-tit">카드단말기 요금</div><div class="hc-sub">설치비 무료 · 임대료·관리비 0원</div></div></div>
  <div class="hc-stats">
- <div class="hc-stat"><div class="hc-num">9,900원</div><div class="hc-lbl">유선 · 월 요금</div></div>
- <div class="hc-stat"><div class="hc-num">9만원~</div><div class="hc-lbl">무선 · 9만·11만원 1회 구매</div></div>
+ <div class="hc-stat"><div class="hc-num">9,900원</div><div class="hc-lbl"><span class="hc-nw">유선 · 월 요금</span></div></div>
+ <div class="hc-stat"><div class="hc-num">9만원~</div><div class="hc-lbl"><span class="hc-nw">무선 · 9만·11만원</span> <span class="hc-nw">1회 구매</span></div></div>
  </div>
  <div class="hc-sub">카드 결제 수수료는 카드사·VAN 기준대로 별도입니다. 포스기·키오스크·테이블오더는 사양에 따라 상담으로 안내합니다.</div>
  </div>
@@ -6741,8 +6748,10 @@ if(path==='/product/card/price'){
 <p style="font-size:16px;line-height:1.8;color:#111;margin:0 0 10px"><b>카드단말기 설치비는 무료이고, 임대료와 관리비도 0원입니다.</b> 요금은 유선이 월 9,900원, 무선은 한 번 구매하는 방식으로 90,000원 또는 110,000원입니다.</p>
 <p style="font-size:15px;line-height:1.8;color:#333;margin:0 0 22px">전국 어디든 방문해서 설치해 드리며 견적은 무료입니다. 상담 전화는 010-9876-8282입니다.</p>
 <h2 style="font-size:19px;font-weight:900;color:#111;margin:26px 0 10px">유선과 무선 한눈에 비교</h2>
-<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:14px;line-height:1.6;min-width:420px"><thead><tr><th ${TH}>구분</th><th ${TH}>유선</th><th ${TH}>무선</th></tr></thead><tbody>
-<tr><td ${TD}>요금</td><td ${TD}><b>월 9,900원</b></td><td ${TD}><b>90,000원 또는 110,000원</b>(1회 구매)</td></tr>
+<style>/* 2026-12-18 [131] 휴대폰: 표를 화면 폭에 맞추고(옆으로 밀기 없음), 오른쪽 떠 있는 버튼 자리(76px)는 비워 둔다. PC 는 그대로 */
+@media(max-width:768px){.pcmp{overflow:visible!important;padding-right:calc(82px - 18px)}.pcmp table{min-width:0!important;table-layout:fixed}.pcmp th,.pcmp td{padding:8px 7px!important;word-break:keep-all;overflow-wrap:anywhere}.pcmp th:nth-child(1){width:26%}.pcmp th:nth-child(2){width:34%}.pcmp .pc-once{display:block;font-size:14px;color:#555}}</style>
+<div class="pcmp" style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:14px;line-height:1.6;min-width:420px"><thead><tr><th ${TH}>구분</th><th ${TH}>유선</th><th ${TH}>무선</th></tr></thead><tbody>
+<tr><td ${TD}>요금</td><td ${TD}><b>월 9,900원</b></td><td ${TD}><b>90,000원 또는 110,000원</b><span class="pc-once">(1회 구매)</span></td></tr>
 <tr><td ${TD}>설치비</td><td ${TD}>무료</td><td ${TD}>무료</td></tr>
 <tr><td ${TD}>임대료·관리비</td><td ${TD}>0원</td><td ${TD}>0원</td></tr>
 <tr><td ${TD}>결제 방식</td><td ${TD}>인터넷선을 꽂아 쓰는 고정형</td><td ${TD}>들고 다니며 쓰는 이동형</td></tr>
