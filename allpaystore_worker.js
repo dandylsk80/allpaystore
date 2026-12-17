@@ -2702,6 +2702,9 @@ ul.ck li::before{content:'✅';position:absolute;left:0}
 .fl-tel{background:linear-gradient(135deg,#10B981,#059669)}
 .fl-sms{background:linear-gradient(135deg,#3B82F6,#2563EB)}
 .fl-chat{background:#111}
+/* 2026-12-18 [134] 휴대폰: 떠 있는 버튼(44px, 오른쪽 4px)이 본문 글자를 가리지 않게 본문 오른쪽에 버튼 자리 52px 를 비운다. PC 는 그대로 */
+@media(max-width:768px){.fl-wrap{right:4px}.fl-wrap a{width:44px;height:44px}.wrap,.ct-wrap,.gf-in{padding-right:52px!important}}
+@media(max-width:400px){.wrap .tbl .nw{white-space:normal!important}}
 .cta-sms{display:inline-block;background:#3B82F6!important;color:#fff!important;padding:14px 28px;border-radius:12px;font-size:16px;font-weight:700;white-space:nowrap;margin:4px;border:none}
 @media(max-width:768px){
  .gnb-nav{display:none}
@@ -3106,14 +3109,14 @@ function makeProductLandingPage(prodKey){
  const isR=prodKey==='removal';
  const isC=prodKey==='card';
  const suf=isR?'전문':'설치';
- const aka=prodKey==='vending'?'(자동판매기·자판기)':'';
+ const aka=prodKey==='vending'?'(자판기)':'';
  const PDESC={
  card:{t:'설치비 무료, 유선 월 9,900원·무선 9만원부터',d:'카드단말기 설치비는 무료이고, 단말기 요금은 유선 월 9,900원, 무선 90,000원·110,000원(1회 구매)이며 임대료·관리비는 0원입니다. 카드 결제 수수료는 카드사·VAN 기준대로 따로 부과됩니다. IC칩·NFC·QR코드·간편결제를 모두 지원하는 카드단말기를 매장 업종에 맞게 설치하고, VAN사 수수료 비교로 유리한 조건을 찾아드립니다. 자동커팅단말기, 유선카드단말기, 토스단말기, 무선단말기, 블루투스단말기 등 매장 환경에 맞는 단말기를 추천합니다. 기존 단말기 교체도 무료 견적 후 빠르게 진행됩니다. 카드·삼성페이·카카오페이·네이버페이·제로페이 등 모든 간편결제를 한 대의 단말기로 처리할 수 있습니다.'},
  pos:{t:'매장 운영의 두뇌',d:'주문·결제·매출·재고·직원 관리를 하나의 시스템으로 통합합니다. 배달 3사(배민·요기요·쿠팡이츠) 자동 연동, 테이블오더 연결, 실시간 매출 분석 대시보드까지 매장 운영에 필요한 모든 기능을 제공합니다. 업종별(음식점·카페·편의점·미용실) 최적화된 포스기를 추천하며, 설치비 무료·직원 교육까지 무상으로 진행됩니다. 포스기 가격은 사양과 업종에 따라 달라 상담으로 안내합니다. 요일별·시간대별 매출 패턴 분석으로 피크타임 인력 배치와 재고 관리를 최적화할 수 있습니다.'},
  kiosk:{t:'무인 주문·결제 솔루션',d:'주문 받는 일손을 줄이고 피크타임 대기를 짧게 하는 무인 주문기입니다. 스탠드형·벽걸이형·테이블형 등 매장 면적과 동선에 맞는 키오스크를 추천합니다. 포스기와 자동 연동되어 주문 즉시 주방 전달이 되며, 메뉴 사진 촬영·등록까지 무료로 대행합니다. 음식점·카페·베이커리·패스트푸드점에서 많이 씁니다. 설치비는 무료이고, 기기 가격·렌탈 조건은 사양에 따라 상담으로 안내합니다.'},
  cctv:{t:'매장 보안의 완성',d:'HD~4K 고화질 촬영, 스마트폰 원격 모니터링, AI 움직임 감지, 야간 컬러 촬영까지 지원합니다. 포스기와 연동하면 결제 시점과 영상을 자동 매칭하여 정산 검증이 가능합니다. CCTV 설치 매장은 화재·도난 보험료 할인 혜택도 받을 수 있습니다. 30일 이상 영상 저장을 보장합니다. 매장 규모에 맞게 합리적인 비용으로 설치합니다. 4채널·8채널·16채널 등 매장 규모에 맞게 설계합니다.'},
  tableorder:{t:'홀 인건비 절감의 핵심',d:'QR코드·태블릿으로 테이블에서 바로 주문·결제. 직원을 부르지 않아도 되고, 앉은 자리에서 추가 주문이 쉬워집니다. 주방 자동 연동까지. 메뉴 사진 촬영·등록 무료 대행, 다국어 지원(한국어·영어·중국어·일본어), 매출 데이터 분석까지 제공합니다. 설치비는 무료이고, 이용 요금은 테이블 수에 따라 상담으로 안내합니다.'},
-  vending:{t:'자동판매기(자판기) 설치·임대',d:'자동판매기·자동판매기·자판기 설치 및 임대 전문. 음료 자판기, 과자 자판기, 커피 자판기, 컵밥 자판기, 아이스크림 자판기 등 다양한 자동판매기를 전국에 설치합니다. 무인 매장, 오피스, 학교, 병원, 공장, 아파트 로비 등 유동인구가 있는 곳이면 어디든 설치 가능합니다. 설치비 무료·수익 쉐어 모델·완전 임대 등 사업 목적에 맞는 운영 방식을 제안합니다. 올페이스토어가 입지 분석부터 설치, 상품 보충, 유지보수까지 원스톱으로 지원합니다.'},
+  vending:{t:'무인 판매 설비 설치·임대',d:'설치 및 임대 상담까지 한 번에 맡길 수 있습니다. 음료 자판기, 과자 자판기, 커피 자판기, 컵밥 자판기, 아이스크림 자판기 등 다양한 자동판매기를 전국에 설치합니다. 무인 매장, 오피스, 학교, 병원, 공장, 아파트 로비 등 유동인구가 있는 곳이면 어디든 설치 가능합니다. 설치비 무료·수익 쉐어 모델·완전 임대 등 사업 목적에 맞는 운영 방식을 제안합니다. 올페이스토어가 입지 분석부터 설치, 상품 보충, 유지보수까지 원스톱으로 지원합니다.'},
   removal:{t:'매장·사무실·가게 전문 철거',d:'정밀 현장 분석, 정찰제 견적, 원상복구, 폐기물 적법 처리까지. 전문 엔지니어팀이 안전하고 신속하게 사장님의 다음 시작을 도와드립니다. 음식점 주방 설비, 사무실 파티션, 소매점 진열대, 미용실 시설물 등 모든 업종의 철거를 전문적으로 시공합니다. 소상공인진흥공단 희망리턴패키지를 통해 철거비 보조금을 지원받을 수 있으며, 올페이스토어에서 신청 절차까지 안내합니다.'}
  };
  const pd=PDESC[prodKey]||{t:'전문 설치',d:'올페이스토어가 책임지고 설치합니다.'};
@@ -3146,7 +3149,7 @@ function makeProductLandingPage(prodKey){
  return `<!DOCTYPE html><html lang="ko"><head>
 <meta charset="UTF-8"><meta property="og:site_name" content="올페이스토어"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-${prodKey==='card'?'<title>카드단말기 가격·설치 — 유선 월 9,900원·무선 9만·11만원, 설치비 무료 | 올페이스토어</title>\n<meta name="description" content="카드단말기 요금: 유선 월 9,900원, 무선 90,000원·110,000원(1회 구매), 설치비 무료·임대료·관리비 0원. 카드 수수료는 카드사·VAN 기준 별도. 전국 설치 상담 ☎ 010-9876-8282">':`<title>${prd.ko}${aka} ${suf} — 전국 ${prd.ko}${aka} ${suf} 전문 | 올페이스토어</title>\n<meta name="description" content="전국 ${prd.ko}${aka} ${suf} 전문. ${pd.d} 무료 견적 ☎ 010-9876-8282">`}
+${prodKey==='card'?'<title>카드단말기 가격·설치 — 유선 월 9,900원·무선 9만·11만원, 설치비 무료 | 올페이스토어</title>\n<meta name="description" content="카드단말기 요금: 유선 월 9,900원, 무선 90,000원·110,000원(1회 구매), 설치비 무료·임대료·관리비 0원. 카드 수수료는 카드사·VAN 기준 별도. 전국 설치 상담 ☎ 010-9876-8282">':`<title>${prd.ko}${aka} ${suf} — 전국 ${prodKey==='vending'?'무인 판매 설비 설치·임대 상담':prd.ko+' '+suf+' 전문'} | 올페이스토어</title>\n<meta name="description" content="전국 ${prd.ko}${aka} ${suf} 전문. ${pd.d} 무료 견적 ☎ 010-9876-8282">`}
 <meta property="og:title" content="${prd.ko}${aka} ${suf} | 올페이스토어">
 <meta property="og:description" content="전국 ${prd.ko}${aka} ${suf} 전문. 무료 견적 010-9876-8282">
 <meta property="og:type" content="website">
@@ -3613,7 +3616,7 @@ ${CSS}
  ${crumbHtml}
  <div class="thumb" style="position:relative;border-radius:12px;overflow:hidden;background:#f3f4f6"><img src="${heroPhoto(emd)}" alt="${emd} 카드단말기 설치 올페이스토어" width="1200" height="500" loading="eager" style="width:100%;height:100%;object-fit:cover;display:block" referrerpolicy="no-referrer"><div style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,.95);padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800;color:#1D4ED8;box-shadow:0 2px 8px rgba(0,0,0,.25)">💳 카드단말기 설치</div><div style="position:absolute;bottom:0;left:0;right:0;padding:20px 24px;background:linear-gradient(to top,rgba(0,0,0,.8),transparent)"><span style="font-size:22px;font-weight:800;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.5);display:block;line-height:1.3">${emd} 카드단말기 · 포스기 · 키오스크</span><span style="font-size:13px;color:rgba(255,255,255,.9);margin-top:4px;display:block">📍 ${full} · 무료 설치 · <span class="tel-no">☎ 010-9876-8282</span></span></div></div>
  <div class="meta"><span class="badge">카드단말기 설치</span><span>${ds} 기준</span><span>📍 ${full}</span></div>
- <h1>${sidoS} ${sigungu} ${emd} 카드단말기 설치 완벽 가이드 — 포스기·키오스크 연동까지 한번에</h1>
+ <h1>${[`${sidoS} ${sigungu} ${emd} 카드단말기 설치 안내 — 포스기·키오스크 연동까지`,`${emd} 카드단말기 설치, ${sigungu} 매장 사장님이 먼저 볼 것들`,`${sidoS} ${sigungu} ${emd} 카드단말기 설치 상담 — 유선 월 9,900원, 무선은 1회 구매`,`${emd} 카드단말기 설치 전 확인할 점과 포스기·키오스크 연동`,`${sigungu} ${emd} 카드단말기 설치 방법, 유선·무선 고르는 기준`,`${emd} 카드단말기 설치 흐름 한눈에 — 견적부터 연동까지`][Math.abs([...(sidoS+sigungu+emd+'donghone')].reduce((a,c)=>((a<<5)-a+c.charCodeAt(0))|0,0))%6]}</h1>
  <div class="intro"><strong>${full}</strong>에서 카드단말기·포스기 설치를 고민하고 계신가요? 올페이스토어는 ${emd} 전 지역을 직접 방문해 무료 견적 · 빠른 설치 · A/S까지 책임집니다. 카드단말기는 설치비 무료, 유선 월 9,900원·무선 90,000원·110,000원(1회 구매), 임대료·관리비 0원입니다. 포스기·키오스크·테이블오더는 설치비 무료이고 기기 요금은 상담 견적으로 안내합니다. ${p.note} 이 글에서는 <strong>${emd} 사장님들이 꼭 알아야 할</strong> 카드단말기·포스기 선택 기준, 비용 절감 방법, 키오스크 연동 혜택을 빠짐없이 안내드립니다.</div>
  <div class="side-nav">
  <div class="side-box"><h4>📍 ${sigungu} 인근 동</h4>${nearbyLinks}</div>
@@ -5275,6 +5278,28 @@ a{text-decoration:none;color:inherit}
  .g4{grid-template-columns:1fr 1fr!important;gap:8px!important}
  .card{padding:12px 8px!important}
 }
+/* 2026-12-18 [134] 휴대폰: 떠 있는 버튼(44px, 오른쪽 4px)이 본문 글자를 가리지 않게 각 칸 오른쪽에 버튼 자리 52px 를 비운다. PC 는 그대로 */
+@media(max-width:768px){
+ .float{right:4px}
+ .float a{width:44px;height:44px}
+ body>section:not(.showcase){padding-right:52px!important}
+ .showcase .sc-in{padding-right:52px!important}
+ body>section{word-break:keep-all;overflow-wrap:break-word}
+ .cta-sec a{white-space:nowrap}
+}
+@media(max-width:480px){body>section:not(.showcase){padding-left:14px!important}}
+@media(max-width:400px){.sec-tit{font-size:25px}.cta-h{font-size:23px}}
+/* 2026-12-18 [134] 휴대폰 홈 강점 카드: 작은 글씨(9.5~12px)를 14px 이상으로, 낱말 중간에서 줄이 끊기지 않게 */
+@media(max-width:480px){
+ .zz-row{gap:12px}
+ .zz-label{font-size:15px;line-height:1.4}
+ .zz-desc{font-size:14px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+ .zz-nb{white-space:nowrap}
+ .zz-won{font-size:15px}
+ .zz-chip{font-size:14px;padding:3px 10px}
+ .zz-badges{gap:6px}
+ .zz-pulse{font-size:14px;gap:6px}
+}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XGGYRJLGYL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());gtag(\'config\',\'G-XGGYRJLGYL\');document.addEventListener(\'click\',function(e){var t=e.target.closest(\'a\');if(!t)return;var c=t.className||\'\';var p={page_path:location.pathname,page_title:document.title};if(c.indexOf(\'fl-tel\')>=0||c.indexOf(\'cta-main\')>=0||c.indexOf(\'tel-btn\')>=0)gtag(\'event\',\'click_tel\',p);else if(c.indexOf(\'fl-sms\')>=0||c.indexOf(\'cta-sms\')>=0)gtag(\'event\',\'click_sms\',p);else if(c.indexOf(\'fl-chat\')>=0||c.indexOf(\'cta-sub\')>=0)gtag(\'event\',\'click_chat\',p);});</script><script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script><script type="text/javascript">if(!wcs_add) var wcs_add = {};wcs_add["wa"] = "2dfadda902e10c";if(window.wcs) {wcs_do();}</script></head>
 <body>
@@ -5359,7 +5384,7 @@ a{text-decoration:none;color:inherit}
   <div class="zz-card">
    <div class="zz-num-big">9,900<span class="zz-plus">원</span></div>
    <div class="zz-label">유선 카드단말기 월 요금</div>
-   <div class="zz-desc">무선 90,000원·110,000원(1회 구매) · 설치비 무료 · 임대료·관리비 0원</div>
+   <div class="zz-desc"><span class="zz-nb">무선 90,000원·110,000원</span><wbr><span class="zz-nb">(1회 구매)</span> · <span class="zz-nb">설치비 무료</span> · <span class="zz-nb">임대료·관리비 0원</span></div>
   </div>
   <div class="zz-dot"><div class="zz-dot-ic">🏆</div></div>
   <div class="zz-spacer"></div>
@@ -6748,8 +6773,8 @@ if(path==='/product/card/price'){
 <p style="font-size:16px;line-height:1.8;color:#111;margin:0 0 10px"><b>카드단말기 설치비는 무료이고, 임대료와 관리비도 0원입니다.</b> 요금은 유선이 월 9,900원, 무선은 한 번 구매하는 방식으로 90,000원 또는 110,000원입니다.</p>
 <p style="font-size:15px;line-height:1.8;color:#333;margin:0 0 22px">전국 어디든 방문해서 설치해 드리며 견적은 무료입니다. 상담 전화는 010-9876-8282입니다.</p>
 <h2 style="font-size:19px;font-weight:900;color:#111;margin:26px 0 10px">유선과 무선 한눈에 비교</h2>
-<style>/* 2026-12-18 [131] 휴대폰: 표를 화면 폭에 맞추고(옆으로 밀기 없음), 오른쪽 떠 있는 버튼 자리(76px)는 비워 둔다. PC 는 그대로 */
-@media(max-width:768px){.pcmp{overflow:visible!important;padding-right:calc(82px - 18px)}.pcmp table{min-width:0!important;table-layout:fixed}.pcmp th,.pcmp td{padding:8px 7px!important;word-break:keep-all;overflow-wrap:anywhere}.pcmp th:nth-child(1){width:26%}.pcmp th:nth-child(2){width:34%}.pcmp .pc-once{display:block;font-size:14px;color:#555}}</style>
+<style>/* 2026-12-18 [131] 휴대폰: 표를 화면 폭에 맞추고(옆으로 밀기 없음), 오른쪽 떠 있는 버튼 자리는 [134] 공용 규칙(.wrap 오른쪽 52px)이 비운다. PC 는 그대로 */
+@media(max-width:768px){.pcmp{overflow:visible!important}.pcmp table{min-width:0!important;table-layout:fixed}.pcmp th,.pcmp td{padding:8px 7px!important;word-break:keep-all;overflow-wrap:anywhere}.pcmp th:nth-child(1){width:26%}.pcmp th:nth-child(2){width:34%}.pcmp .pc-once{display:block;font-size:14px;color:#555}}</style>
 <div class="pcmp" style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:14px;line-height:1.6;min-width:420px"><thead><tr><th ${TH}>구분</th><th ${TH}>유선</th><th ${TH}>무선</th></tr></thead><tbody>
 <tr><td ${TD}>요금</td><td ${TD}><b>월 9,900원</b></td><td ${TD}><b>90,000원 또는 110,000원</b><span class="pc-once">(1회 구매)</span></td></tr>
 <tr><td ${TD}>설치비</td><td ${TD}>무료</td><td ${TD}>무료</td></tr>
