@@ -2650,6 +2650,8 @@ h1{font-size:clamp(21px,3.8vw,31px);font-weight:900;color:#111;line-height:1.35;
 .intro{background:#fff;border-left:5px solid #555;padding:16px 20px;border-radius:0 10px 10px 0;font-size:15.5px;color:#444;margin:18px 0 32px;line-height:1.9}
 h2{font-size:19px;font-weight:900;color:#000;padding:0;margin:40px 0 16px;letter-spacing:-.3px}
 h3{font-size:16px;font-weight:800;color:#111;margin:26px 0 10px;padding-left:10px;border-left:3px solid #555}
+/* [184] 휴대폰에서 소제목이 "철/거까지"처럼 낱말 중간에서 끊기지 않게 — 낱말 단위 줄바꿈, 화면보다 긴 낱말만 예외로 끊음 */
+h1,h2,h3,h4{word-break:keep-all;overflow-wrap:break-word}
 p{font-size:15.5px;color:#333;margin-bottom:16px}
 .tag{display:inline-block;background:#f0f0f0;color:#111;border-radius:20px;padding:5px 14px;font-size:13px;font-weight:600;margin:3px}
 .g4{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
@@ -6044,7 +6046,7 @@ ${CSS}
 
 .ct-wrap{max-width:640px;margin:0 auto;padding:40px 24px 80px}
 .ct-title{font-size:28px;font-weight:900;color:#111;margin-bottom:8px}
-.ct-desc{font-size:15px;color:#666;line-height:1.7;margin-bottom:32px}
+.ct-desc{font-size:15px;color:#666;line-height:1.7;margin-bottom:32px;word-break:keep-all;overflow-wrap:break-word}
 .ct-tel{display:flex;align-items:center;gap:12px;padding:20px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:16px;margin-bottom:32px;text-decoration:none;color:#111;transition:background .2s}
 .ct-tel:hover{background:#dcfce7}
 .ct-tel-ic{width:48px;height:48px;background:#10B981;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;flex-shrink:0}
@@ -6053,7 +6055,7 @@ ${CSS}
 .ct-form{background:#fff;border:1px solid #e5e7eb;border-radius:20px;padding:28px;box-shadow:0 2px 12px rgba(0,0,0,.04)}
 .ct-form h3{font-size:18px;font-weight:800;color:#111;margin-bottom:20px}
 .ct-field{margin-bottom:16px}
-.ct-field label{display:block;font-size:13px;font-weight:700;color:#333;margin-bottom:6px}
+.ct-field label{display:block;font-size:14px;font-weight:700;color:#333;margin-bottom:6px}
 .ct-field label span{color:#DC2626;margin-left:2px}
 .ct-input{width:100%;padding:12px 14px;border:1px solid #d1d5db;border-radius:10px;font-size:15px;font-family:inherit;outline:none;transition:border .2s;box-sizing:border-box}
 .ct-input:focus{border-color:#111;box-shadow:0 0 0 3px rgba(0,0,0,.06)}
@@ -6078,7 +6080,7 @@ textarea.ct-input{height:120px;resize:vertical}
 <nav class="gnb"><div class="gnb-in"><a href="/" class="logo"><img src="/images/logo.png" alt="올페이스토어" style="height:24px"><span>올페이스토어</span></a><div class="gnb-nav"><a href="/#find-sec">지역별 설치</a><a href="/product/">제품 안내</a><a href="/biz/">업종별</a><a href="/contact/" style="color:#111;font-weight:800">문의하기</a></div><a href="tel:01098768282" class="tel-btn">📞<span class="btn-tx"> 010-9876-8282</span></a><span class="telt htel">📞 010-9876-8282</span></div></nav>
 <div class="ct-wrap">
  <h1 class="ct-title">📞 상담 문의</h1>
- <p class="ct-desc">카드단말기·포스기·키오스크·테이블오더·매장 철거까지<br>무엇이든 편하게 문의하세요.</p>
+ <p class="ct-desc">카드단말기·<wbr>포스기·<wbr>키오스크·<wbr>테이블오더·<wbr>매장 철거까지<br>무엇이든 편하게 문의하세요.</p>
  <a href="tel:01098768282" class="ct-tel">
  <div class="ct-tel-ic">📞</div>
  <div>
@@ -6101,7 +6103,7 @@ textarea.ct-input{height:120px;resize:vertical}
  <label>주소<span>*</span></label>
  <div style="display:flex;gap:8px;margin-bottom:8px">
  <input type="text" class="ct-input" id="ct-addr" placeholder="주소 검색 또는 직접 입력" autocomplete="street-address" style="flex:1;min-width:0">
- <button type="button" onclick="searchAddr()" style="padding:12px 16px;background:#111;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap">주소 검색</button>
+ <button type="button" onclick="searchAddr()" style="padding:12px 16px;background:#111;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap">주소 검색</button>
  </div>
  <input type="text" class="ct-input" id="ct-addr2" placeholder="상세주소 입력 (건물명, 층, 호수 등)">
  </div>
@@ -6168,10 +6170,10 @@ textarea.ct-input{height:120px;resize:vertical}
 <script>
 var CT_T0=Date.now();
 (function(){
- var p=new URLSearchParams(location.search).get('product');
+ var p=(new URLSearchParams(location.search).get('product')||'').trim().toLowerCase();
  if(p){
- var map={card:'💳 카드단말기',pos:'🖥️ 포스기(POS)',kiosk:'🤖 키오스크',tableorder:'📋 테이블오더',vending:'🏭 자판기(자동판매기)',removal:'🔨 매장 철거',franchise:'🏪 프랜차이즈 가맹',package:'📦 패키지 (여러 장비)'};
- var v=map[p];
+ var map={table:'📋 테이블오더',card:'💳 카드단말기',pos:'🖥️ 포스기(POS)',kiosk:'🤖 키오스크',tableorder:'📋 테이블오더',vending:'🏭 자판기(자동판매기)',removal:'🔨 매장 철거',franchise:'🏪 프랜차이즈 가맹',package:'📦 패키지 (여러 장비)'};
+ var v=Object.prototype.hasOwnProperty.call(map,p)?map[p]:'';
  if(v){var sel=document.getElementById('ct-product');for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===v){sel.selectedIndex=i;break;}}}
  }
 })();
@@ -6368,8 +6370,8 @@ var __ua=request.headers.get("User-Agent")||"";if(!TG_BOT_RE.test(__ua)&&TG_LABE
  }
  if(path==='/api/contact' && request.method==='POST') return contactApi(request,env,ctx);
  if(path==='/contact'){
- // 파라미터가 있으면 깨끗한 /contact/로 301 redirect (SEO 중복 방지)
- if(url.search){return Response.redirect('https://allpaystore.com/contact/',301);}
+ /* [184] ?product=·utm 꼬리표는 넘기지 않고 그대로 보여 준다(제품 미리 선택·유입 기록 유지).
+    같은 페이지 중복은 대표 주소 표시(canonical /contact/)로 막는다. */
  return new Response(makeContactPage(),{headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'public,max-age=86400,s-maxage=86400'}});
  }
  const guideMatch=path.match(/^\/guide\/(.+)$/);
