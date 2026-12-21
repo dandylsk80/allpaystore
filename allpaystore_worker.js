@@ -6046,7 +6046,7 @@ ${CSS}
 
 .ct-wrap{max-width:640px;margin:0 auto;padding:40px 24px 80px}
 .ct-title{font-size:28px;font-weight:900;color:#111;margin-bottom:8px}
-.ct-desc{font-size:15px;color:#666;line-height:1.7;margin-bottom:32px;word-break:keep-all;overflow-wrap:break-word}
+.ct-desc{font-size:15px;color:#666;line-height:1.7;margin-bottom:32px;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}
 .ct-tel{display:flex;align-items:center;gap:12px;padding:20px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:16px;margin-bottom:32px;text-decoration:none;color:#111;transition:background .2s}
 .ct-tel:hover{background:#dcfce7}
 .ct-tel-ic{width:48px;height:48px;background:#10B981;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;flex-shrink:0}
@@ -6080,7 +6080,7 @@ textarea.ct-input{height:120px;resize:vertical}
 <nav class="gnb"><div class="gnb-in"><a href="/" class="logo"><img src="/images/logo.png" alt="올페이스토어" style="height:24px"><span>올페이스토어</span></a><div class="gnb-nav"><a href="/#find-sec">지역별 설치</a><a href="/product/">제품 안내</a><a href="/biz/">업종별</a><a href="/contact/" style="color:#111;font-weight:800">문의하기</a></div><a href="tel:01098768282" class="tel-btn">📞<span class="btn-tx"> 010-9876-8282</span></a><span class="telt htel">📞 010-9876-8282</span></div></nav>
 <div class="ct-wrap">
  <h1 class="ct-title">📞 상담 문의</h1>
- <p class="ct-desc">카드단말기·<wbr>포스기·<wbr>키오스크·<wbr>테이블오더·<wbr>매장 철거까지<br>무엇이든 편하게 문의하세요.</p>
+ <p class="ct-desc">카드단말기&#8288;·<wbr>포스기&#8288;·<wbr>키오스크&#8288;·<wbr>테이블오더&#8288;·<wbr>매장 철거까지<br>무엇이든 편하게 문의하세요.</p>
  <a href="tel:01098768282" class="ct-tel">
  <div class="ct-tel-ic">📞</div>
  <div>
@@ -7231,12 +7231,30 @@ function legacyGone(){
   '<p><a href="/">홈</a> · <a href="/blog/">지역별 설치</a> · <a href="/product/">제품 안내</a> · <a href="/biz/">업종별</a></p></body></html>',
   {status:410,headers:{'Content-Type':'text/html;charset=utf-8','X-Robots-Tag':'noindex','Cache-Control':'public,max-age=86400'}});
 }
+/* [185] 휴대폰에서 본문이 "철/거 업체", "사/장님", "지체 없/이"처럼 낱말 중간에서 끊기지 않게 — 사이트 전체 낱말 단위 줄바꿈.
+   페이지 틀이 20개가 넘고(CSS 상수를 안 쓰는 틀도 많음) 틀마다 넣으면 빠지는 곳이 생겨, HTML 응답마다 </head> 앞에 한 번 넣는다.
+   body 에 keep-all 을 주면 소제목·카드·표까지 물려받는다. 화면보다 긴 영문·주소만 예외로 끊는다:
+   본문 글(p·li·dd 등)은 anywhere, 표 칸은 break-word 그대로(anywhere 를 주면 좁은 칸에서 금액·숫자가 쪼개짐).
+   text-wrap:pretty = 마지막 줄에 한 낱말만 남지 않게(지원 안 하는 브라우저는 무시). 이 문자열 안에 백슬래시 쓰지 말 것. */
+const WB_CSS='<style>body{word-break:keep-all;overflow-wrap:break-word}p,li,dd,dt,blockquote,figcaption,label,small{overflow-wrap:anywhere}p,li{text-wrap:pretty}</style>';
+async function addWbCss(res){
+ const ct=res.headers.get('Content-Type')||'';
+ if(ct.indexOf('text/html')<0||!res.body) return res;
+ const t=await res.text();
+ // </head> 가 없는 틀(정보성 글·새 소식 등은 CSS 상수 뒤 바로 <nav>)도 있어 차례로 찾는다
+ let i=t.indexOf('</head>');
+ if(i<0) i=t.indexOf('<body');
+ if(i<0) i=t.indexOf('<nav');
+ if(i<0) i=t.lastIndexOf('</body>');
+ const out=i<0?t+WB_CSS:t.slice(0,i)+WB_CSS+t.slice(i);
+ return new Response(out,{status:res.status,statusText:res.statusText,headers:res.headers});
+}
 const __apsFetch=APS.fetch;
 APS.fetch=async function(request,env,ctx){
  const res=await __apsFetch.call(this,request,env,ctx);
- if(res.status!==404) return res;
+ if(res.status!==404) return addWbCss(res);
  let p='';
  try{ p=new URL(request.url).pathname; }catch(e){ return res; }
- return LEGACY_BIZDONG_RE.test(p) ? legacyGone() : res;
+ return LEGACY_BIZDONG_RE.test(p) ? addWbCss(legacyGone()) : addWbCss(res);
 };
 export default APS;
