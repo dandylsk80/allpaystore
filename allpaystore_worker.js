@@ -6068,6 +6068,11 @@ textarea.ct-input{height:120px;resize:vertical}
 .ct-success-ic{font-size:48px;margin-bottom:16px}
 .ct-success-title{font-size:22px;font-weight:900;color:#111;margin-bottom:8px}
 .ct-success-desc{font-size:14px;color:#666;line-height:1.7}
+/* 봇 걸러내기용 함정 칸: 사람 눈·키보드에는 안 잡히고 봇만 채운다(display:none 은 봇이 건너뛰어 쓰지 않음) */
+.ct-form{position:relative}
+.ct-hp{position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+/* 휴대폰: 폼 좌우 여백을 줄여 주소 칸 안내 글("주소 검색 또는 직접 입력")이 잘리지 않게 */
+@media(max-width:400px){.ct-form{padding:24px 18px}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XGGYRJLGYL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());gtag(\'config\',\'G-XGGYRJLGYL\');document.addEventListener(\'click\',function(e){var t=e.target.closest(\'a\');if(!t)return;var c=t.className||\'\';var p={page_path:location.pathname,page_title:document.title};if(c.indexOf(\'fl-tel\')>=0||c.indexOf(\'cta-main\')>=0||c.indexOf(\'tel-btn\')>=0)gtag(\'event\',\'click_tel\',p);else if(c.indexOf(\'fl-sms\')>=0||c.indexOf(\'cta-sms\')>=0)gtag(\'event\',\'click_sms\',p);else if(c.indexOf(\'fl-chat\')>=0||c.indexOf(\'cta-sub\')>=0)gtag(\'event\',\'click_chat\',p);});</script><script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script><script type="text/javascript">if(!wcs_add) var wcs_add = {};wcs_add["wa"] = "2dfadda902e10c";if(window.wcs) {wcs_do();}</script></head><body>
 <nav class="gnb"><div class="gnb-in"><a href="/" class="logo"><img src="/images/logo.png" alt="올페이스토어" style="height:24px"><span>올페이스토어</span></a><div class="gnb-nav"><a href="/#find-sec">지역별 설치</a><a href="/product/">제품 안내</a><a href="/biz/">업종별</a><a href="/contact/" style="color:#111;font-weight:800">문의하기</a></div><a href="tel:01098768282" class="tel-btn">📞<span class="btn-tx"> 010-9876-8282</span></a><span class="telt htel">📞 010-9876-8282</span></div></nav>
@@ -6095,7 +6100,7 @@ textarea.ct-input{height:120px;resize:vertical}
  <div class="ct-field">
  <label>주소<span>*</span></label>
  <div style="display:flex;gap:8px;margin-bottom:8px">
- <input type="text" class="ct-input" id="ct-addr" placeholder="주소 검색을 클릭하세요" readonly style="flex:1;background:#f9fafb;cursor:pointer" onclick="searchAddr()">
+ <input type="text" class="ct-input" id="ct-addr" placeholder="주소 검색 또는 직접 입력" autocomplete="street-address" style="flex:1;min-width:0">
  <button type="button" onclick="searchAddr()" style="padding:12px 16px;background:#111;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap">주소 검색</button>
  </div>
  <input type="text" class="ct-input" id="ct-addr2" placeholder="상세주소 입력 (건물명, 층, 호수 등)">
@@ -6107,7 +6112,6 @@ textarea.ct-input{height:120px;resize:vertical}
  <option>💳 카드단말기</option>
  <option>🖥️ 포스기(POS)</option>
  <option>🤖 키오스크</option>
- <option>📷 CCTV</option>
  <option>📋 테이블오더</option>
  <option>🏭 자판기(자동판매기)</option>
   <option>🔨 매장 철거</option>
@@ -6137,6 +6141,7 @@ textarea.ct-input{height:120px;resize:vertical}
  <label>문의 내용</label>
  <textarea class="ct-input" id="ct-msg" placeholder="매장 위치, 현재 사용 장비, 궁금한 점 등을 자유롭게 적어주세요."></textarea>
  </div>
+ <div class="ct-hp" aria-hidden="true"><label for="ct-website">홈페이지(비워 두세요)</label><input type="text" name="website" id="ct-website" tabindex="-1" autocomplete="off"></div>
  <button type="button" class="ct-submit" onclick="submitForm()">문의 접수하기</button>
  <p class="ct-note">접수 후 영업시간 내 빠르게 연락드리겠습니다.<br>급하시면 📞 010-9876-8282로 전화 주세요.</p>
  <p style="font-size:10px;color:#bbb;margin-top:16px;text-align:center;line-height:1.6">위 문의 접수를 통해 수집된 개인정보(상호, 연락처, 주소)는 상담 및 서비스 안내 목적으로만 사용되며,<br>제3자에게 제공되지 않습니다. 수집된 정보는 상담 완료 후 지체 없이 파기합니다.<br>문의 접수 시 위 내용에 동의한 것으로 간주합니다.</p>
@@ -6159,48 +6164,61 @@ textarea.ct-input{height:120px;resize:vertical}
  <a href="tel:01098768282" class="fl-tel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5 19.79 19.79 0 01.22 2.84 2 2 0 012.18 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.15a16 16 0 006.94 6.94l1.41-1.41a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></a><span class="telt fabt">📞 010-9876-8282</span><a href="sms:01098768282" class="fl-sms"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/><line x1="8" y1="11" x2="8" y2="11.01"/><line x1="12" y1="11" x2="12" y2="11.01"/><line x1="16" y1="11" x2="16" y2="11.01"/></svg></a>
  <a href="/contact/" class="fl-chat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></a>
 </div>
-<script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+<script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
 <script>
+var CT_T0=Date.now();
 (function(){
  var p=new URLSearchParams(location.search).get('product');
  if(p){
- var map={card:'💳 카드단말기',pos:'🖥️ 포스기(POS)',kiosk:'🤖 키오스크',cctv:'📷 CCTV',tableorder:'📋 테이블오더',vending:'🏭 자판기(자동판매기)',removal:'🔨 매장 철거',franchise:'🏪 프랜차이즈 가맹',package:'📦 패키지 (여러 장비)'};
+ var map={card:'💳 카드단말기',pos:'🖥️ 포스기(POS)',kiosk:'🤖 키오스크',tableorder:'📋 테이블오더',vending:'🏭 자판기(자동판매기)',removal:'🔨 매장 철거',franchise:'🏪 프랜차이즈 가맹',package:'📦 패키지 (여러 장비)'};
  var v=map[p];
  if(v){var sel=document.getElementById('ct-product');for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===v){sel.selectedIndex=i;break;}}}
  }
 })();
 function searchAddr(){
+ try{
+ if(typeof daum==='undefined'||!daum.Postcode) throw new Error('postcode');
  new daum.Postcode({
  oncomplete:function(data){
  document.getElementById('ct-addr').value=data.roadAddress||data.jibunAddress;
  document.getElementById('ct-addr2').focus();
  }
  }).open();
+ }catch(e){
+ document.getElementById('ct-addr').focus();
+ alert('주소 검색이 열리지 않습니다. 주소를 직접 입력해 주세요.');
+ }
 }
 function submitForm(){
  var name=document.getElementById('ct-name').value.trim();
  var phone=document.getElementById('ct-phone').value.trim();
  if(!name){alert('상호(이름)을 입력해주세요.');return;}
  if(!phone){alert('연락처를 입력해주세요.');return;}
+ var pd=phone.replace(/[^0-9]/g,'');
+ if(pd.length<9||pd.length>12){alert('연락처를 정확히 입력해주세요.');return;}
  var addr=document.getElementById('ct-addr').value.trim();
- if(!addr){alert('주소를 검색해주세요.');return;}
+ if(!addr){alert('주소를 입력해주세요.');return;}
  var addr2=document.getElementById('ct-addr2').value.trim();
  var product=document.getElementById('ct-product').value;
  if(!product){alert('문의 제품을 선택해주세요.');return;}
  var biz=document.getElementById('ct-biz').value;
  var msg=document.getElementById('ct-msg').value.trim();
+ var hp=document.getElementById('ct-website').value;
  var btn=document.querySelector('.ct-submit');
  btn.textContent='접수 중...';btn.disabled=true;
- var p=new URLSearchParams();
- p.append('name',name);p.append('phone',phone);p.append('addr',addr+' '+addr2);
- p.append('product',product);p.append('biz',biz);p.append('msg',msg);
- var img=new Image();
- img.src='https://script.google.com/macros/s/AKfycbwo7fOHwAJXAUICYoA8ZDp_MXqeiiZlOf_KBv-MHMWon7ZKTZl9d3MOMsykoyjGhK0/exec?'+p.toString();
- setTimeout(function(){
+ function fail(){
+  alert('접수에 실패했습니다. 010-9876-8282 로 전화 주세요.');
+  btn.textContent='문의 접수하기';btn.disabled=false;
+ }
+ fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,phone:phone,addr:(addr+' '+addr2).trim(),product:product,biz:biz,msg:msg,hp:hp,el:Date.now()-CT_T0})})
+ .then(function(r){return r.json().catch(function(){return {};});})
+ .then(function(j){
+  if(!j||j.ok!==true){fail();return;}
   document.getElementById('ct-form').style.display='none';
   document.getElementById('ct-success').classList.add('show');
   try{navigator.sendBeacon('/api/track',new Blob([JSON.stringify({type:'contact',page:location.pathname,ref:document.referrer,q:location.search,b:'상담 신청 접수'})],{type:'application/json'}));}catch(e){}
- },2000);
+ })
+ .catch(fail);
 }
 </script>
 ${makeSiteFooter()}${TRACK_JS}</body></html>`;
@@ -6223,6 +6241,60 @@ function blockScraper(request){
   if(BLOCK_UA_RE.test(request.headers.get("user-agent") || ""))
     return new Response("Forbidden", { status: 403, headers: nostore });
   return null;
+}
+
+/* ── 상담 문의 접수 /api/contact (2026-12-21, 빈 문의 메일 9건 대응) ──────────
+   화면은 /contact/ 폼에서 POST JSON 으로만 보낸다. 구글 스크립트(GAS) 주소는 워커 안에만 둔다.
+   봇으로 보이는 요청은 GAS 로 넘기지 않고 {ok:true} 로 조용히 끝낸다(눈치채지 못하게).
+   사람의 입력 실수(이름·연락처 비었거나 연락처 자릿수 틀림)만 400 으로 알린다.
+   같은 IP 10분 3회 제한은 caches.default 카운트(데이터센터별, max-age 600)로 한다 — D1 안 씀. */
+const CONTACT_GAS='https://script.google.com/macros/s/AKfycbwo7fOHwAJXAUICYoA8ZDp_MXqeiiZlOf_KBv-MHMWon7ZKTZl9d3MOMsykoyjGhK0/exec';
+const CONTACT_ORIGIN='https://allpaystore.com';
+const CONTACT_RL_MAX=3;
+function contactJson(o,status){ return new Response(JSON.stringify(o),{status:status||200,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}}); }
+async function contactApi(request,env,ctx){
+ const drop=function(why){ console.log('[contact] drop', why); return contactJson({ok:true}); };
+ const ctype=(request.headers.get('content-type')||'').toLowerCase();
+ if(ctype.split(';')[0].trim()!=='application/json') return drop('ctype');
+ const origin=request.headers.get('origin');
+ const referer=request.headers.get('referer')||'';
+ if(origin ? origin!==CONTACT_ORIGIN : !(referer===CONTACT_ORIGIN||referer.startsWith(CONTACT_ORIGIN+'/'))) return drop('origin');
+ let data;
+ try{ data=await request.json(); }catch(e){ return drop('json'); }
+ if(!data||typeof data!=='object') return drop('json');
+ if(String(data.hp==null?'':data.hp).trim()!=='') return drop('hp');
+ if(data.el===undefined||data.el===null||data.el==='') return drop('no-el');
+ const el=Number(data.el);
+ if(!Number.isFinite(el)||el<3000) return drop('fast');
+ const cut=function(v,n){ return String(v==null?'':v).trim().slice(0,n); };
+ const f={name:cut(data.name,60),phone:cut(data.phone,30),addr:cut(data.addr,200),product:cut(data.product,40),biz:cut(data.biz,40),msg:cut(data.msg,1000)};
+ if(!f.name||!f.phone) return contactJson({ok:false,err:'empty'},400);
+ const digits=f.phone.replace(/[^0-9]/g,'');
+ if(digits.length<9||digits.length>12) return contactJson({ok:false,err:'phone'},400);
+ /* 같은 IP 10분에 3회 넘으면 버림 */
+ try{
+  const ip=request.headers.get('CF-Connecting-IP')||'none';
+  const cache=caches.default;
+  const rlKey=new Request(CONTACT_ORIGIN+'/__rl/contact/'+encodeURIComponent(ip),{method:'GET'});
+  const hit=await cache.match(rlKey);
+  const n=(hit ? (parseInt(await hit.text(),10)||0) : 0)+1;
+  const put=cache.put(rlKey,new Response(String(n),{headers:{'Cache-Control':'max-age=600'}}));
+  if(ctx&&ctx.waitUntil) ctx.waitUntil(put); else await put;
+  if(n>CONTACT_RL_MAX) return drop('rate');
+ }catch(e){ console.log('[contact] rl skip', e&&e.message); }
+ const p=new URLSearchParams();
+ p.append('name',f.name);p.append('phone',f.phone);p.append('addr',f.addr);
+ p.append('product',f.product);p.append('biz',f.biz);p.append('msg',f.msg);
+ if(env&&env.CONTACT_KEY) p.append('k',env.CONTACT_KEY);
+ /* GAS 응답을 기다리되 4초 넘으면 끊는다. 결과와 상관없이 화면에는 접수 완료 */
+ const ac=new AbortController();
+ const tm=setTimeout(function(){ ac.abort(); },4000);
+ try{
+  const r=await fetch(CONTACT_GAS+'?'+p.toString(),{method:'GET',redirect:'follow',signal:ac.signal});
+  if(!r.ok) console.log('[contact] gas status', r.status);
+ }catch(e){ console.log('[contact] gas fail', e&&e.name); }
+ finally{ clearTimeout(tm); }
+ return contactJson({ok:true});
 }
 
 const APS = {
@@ -6294,16 +6366,7 @@ var __ua=request.headers.get("User-Agent")||"";if(!TG_BOT_RE.test(__ua)&&TG_LABE
   return new Response(postWrap('페이지를 찾을 수 없습니다 | 올페이스토어','요청하신 글이 없거나 이동되었습니다. 단말기 정보 목록에서 다시 찾아보세요.','/post/','<h1 style="font-size:24px;font-weight:900;color:#111">페이지를 찾을 수 없습니다</h1><p style="margin-top:12px;color:#555">요청하신 글이 없거나 이동되었습니다.</p><p style="margin-top:20px"><a href="/post/" style="color:#1D4ED8;font-weight:700">단말기 정보 목록으로</a></p>'),
    {status:404,headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}});
  }
- if(path==='/api/contact' && request.method==='POST'){
- try{
-  const data=await request.json();
-  const p=new URLSearchParams();
-  Object.keys(data).forEach(k=>p.append(k,data[k]||''));
-  const gsUrl='https://script.google.com/macros/s/AKfycbwo7fOHwAJXAUICYoA8ZDp_MXqeiiZlOf_KBv-MHMWon7ZKTZl9d3MOMsykoyjGhK0/exec?'+p.toString();
-  await fetch(gsUrl,{method:'GET',redirect:'follow'});
- }catch(e){}
- return new Response(JSON.stringify({ok:true}),{headers:{'Content-Type':'application/json'}});
- }
+ if(path==='/api/contact' && request.method==='POST') return contactApi(request,env,ctx);
  if(path==='/contact'){
  // 파라미터가 있으면 깨끗한 /contact/로 301 redirect (SEO 중복 방지)
  if(url.search){return Response.redirect('https://allpaystore.com/contact/',301);}
