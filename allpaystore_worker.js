@@ -6085,6 +6085,10 @@ textarea.ct-input{height:120px;resize:vertical}
 .ct-hp{position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 /* 휴대폰: 폼 좌우 여백을 줄여 주소 칸 안내 글("주소 검색 또는 직접 입력")이 잘리지 않게 */
 @media(max-width:400px){.ct-form{padding:24px 18px}}
+/* [188] 폭 340px 이하 작은 휴대폰에서만: 큰 전화번호가 두 줄로 나뉘지 않게 상자 안 여백을 줄인다 */
+@media(max-width:340px){.ct-tel{padding:20px 12px;gap:10px}.ct-tel-num{font-size:20px;white-space:nowrap}}
+/* [188] 글 속 전화번호가 중간에서 줄이 바뀌지 않게 */
+.ct-note .nb,.ct-success-desc a{white-space:nowrap}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XGGYRJLGYL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());gtag(\'config\',\'G-XGGYRJLGYL\');document.addEventListener(\'click\',function(e){var t=e.target.closest(\'a\');if(!t)return;var c=t.className||\'\';var p={page_path:location.pathname,page_title:document.title};if(c.indexOf(\'fl-tel\')>=0||c.indexOf(\'cta-main\')>=0||c.indexOf(\'tel-btn\')>=0)gtag(\'event\',\'click_tel\',p);else if(c.indexOf(\'fl-sms\')>=0||c.indexOf(\'cta-sms\')>=0)gtag(\'event\',\'click_sms\',p);else if(c.indexOf(\'fl-chat\')>=0||c.indexOf(\'cta-sub\')>=0)gtag(\'event\',\'click_chat\',p);});</script><script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script><script type="text/javascript">if(!wcs_add) var wcs_add = {};wcs_add["wa"] = "2dfadda902e10c";if(window.wcs) {wcs_do();}</script></head><body>
 <nav class="gnb"><div class="gnb-in"><a href="/" class="logo"><img src="/images/logo.png" alt="올페이스토어" style="height:24px"><span>올페이스토어</span></a><div class="gnb-nav"><a href="/#find-sec">지역별 설치</a><a href="/product/">제품 안내</a><a href="/biz/">업종별</a><a href="/contact/" style="color:#111;font-weight:800">문의하기</a></div><a href="tel:01098768282" class="tel-btn">📞<span class="btn-tx"> 010-9876-8282</span></a><span class="telt htel">📞 010-9876-8282</span></div></nav>
@@ -6155,8 +6159,8 @@ textarea.ct-input{height:120px;resize:vertical}
  </div>
  <div class="ct-hp" aria-hidden="true"><label for="ct-website">홈페이지(비워 두세요)</label><input type="text" name="website" id="ct-website" tabindex="-1" autocomplete="off"></div>
  <button type="button" class="ct-submit" onclick="submitForm()">문의 접수하기</button>
- <p class="ct-note">접수 후 영업시간 내 빠르게 연락드리겠습니다.<br>급하시면 📞 010-9876-8282로 전화 주세요.</p>
- <p style="font-size:10px;color:#bbb;margin-top:16px;text-align:center;line-height:1.6">위 문의 접수를 통해 수집된 개인정보(상호, 연락처, 주소)는 상담 및 서비스 안내 목적으로만 사용되며,<br>제3자에게 제공되지 않습니다. 수집된 정보는 상담 완료 후 지체 없이 파기합니다.<br>문의 접수 시 위 내용에 동의한 것으로 간주합니다.</p>
+ <p class="ct-note">접수 후 영업시간 내 빠르게 연락드리겠습니다.<br>급하시면 📞 <span class="nb">010-9876-8282</span>로 전화 주세요.</p>
+ <p style="font-size:14px;color:#bbb;margin-top:16px;text-align:center;line-height:1.6">위 문의 접수를 통해 수집된 개인정보(상호, 연락처, 주소)는 상담 및 서비스 안내 목적으로만 사용되며,<br>제3자에게 제공되지 않습니다. 수집된 정보는 상담 완료 후 지체 없이 파기합니다.<br>문의 접수 시 위 내용에 동의한 것으로 간주합니다.</p>
  <div style="margin-top:16px;padding:14px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;font-size:11px;color:#888;line-height:1.7">
  <strong style="color:#666">📋 개인정보 수집·이용 동의</strong><br>
  수집 항목: 상호(이름), 연락처, 주소, 문의 내용<br>
@@ -6846,32 +6850,35 @@ if(path==='/product/card/price'){
  ];
  const TD='style="border:1px solid #e5e7eb;padding:10px;text-align:left;vertical-align:top"';
  const TH='style="border:1px solid #e5e7eb;padding:10px;text-align:left;background:#f1f5f9;font-weight:800"';
- const faqHtml=FQ.map(q=>`<h3 style="font-size:16px;font-weight:800;color:#111;margin:20px 0 6px">${q[0]}</h3><p style="font-size:15px;line-height:1.75;color:#333;margin:0">${q[1]}</p>`).join('');
+ /* [188] 휴대폰: 전화번호가 중간에서 나뉘거나 가운뎃점이 줄 맨 앞에 오지 않게 "점 앞 낱말+점"과 번호를 묶는다(.nb, 이 쪽 전용). 글자는 그대로, 검색엔진용 질문 답(FQ 원문)에는 안 들어간다 */
+ const NB=x=>x.replace(/0\d{1,2}-\d{3,4}-\d{4}|[^\s·]{1,16}·/g,'<span class="nb">$&</span>');
+ const faqHtml=FQ.map(q=>`<h3 style="font-size:16px;font-weight:800;color:#111;margin:20px 0 6px">${NB(q[0])}</h3><p style="font-size:15px;line-height:1.75;color:#333;margin:0">${NB(q[1])}</p>`).join('');
  const h=`<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta property="og:site_name" content="올페이스토어"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><title>카드단말기 가격·설치비 한눈에 — 유선 월 9,900원·무선 9만원 | 올페이스토어</title><meta name="description" content="카드단말기 설치비 무료, 유선 월 9,900원, 무선 90,000원·110,000원. 임대료·관리비 0원. 유선·무선 비교와 수수료 구조를 쉽게 정리했습니다."><meta property="og:title" content="카드단말기 가격·설치비 한눈에 | 올페이스토어"><meta property="og:description" content="설치비 무료, 유선 월 9,900원, 무선 90,000원·110,000원(1회 구매), 임대료·관리비 0원"><meta property="og:type" content="article"><meta property="og:image" content="${ogImg('card')}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://allpaystore.com/product/card/price/"><link rel="canonical" href="https://allpaystore.com/product/card/price/">${CSS}${ld.map(x=>`<script type="application/ld+json">${JSON.stringify(x)}<\/script>`).join('')}<script async src="https://www.googletagmanager.com/gtag/js?id=G-XGGYRJLGYL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());gtag(\'config\',\'G-XGGYRJLGYL\');document.addEventListener(\'click\',function(e){var t=e.target.closest(\'a\');if(!t)return;var c=t.className||\'\';var p={page_path:location.pathname,page_title:document.title};if(c.indexOf(\'fl-tel\')>=0||c.indexOf(\'cta-main\')>=0||c.indexOf(\'tel-btn\')>=0)gtag(\'event\',\'click_tel\',p);else if(c.indexOf(\'fl-sms\')>=0||c.indexOf(\'cta-sms\')>=0)gtag(\'event\',\'click_sms\',p);else if(c.indexOf(\'fl-chat\')>=0||c.indexOf(\'cta-sub\')>=0)gtag(\'event\',\'click_chat\',p);});</script><script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script><script type="text/javascript">if(!wcs_add) var wcs_add = {};wcs_add["wa"] = "2dfadda902e10c";if(window.wcs) {wcs_do();}</script></head><body>
 <nav class="gnb"><div class="gnb-in"><a href="/" class="logo"><img src="/images/logo.png" alt="올페이스토어" style="height:24px"><span>올페이스토어</span></a><div class="gnb-nav"><a href="/#find-sec">지역별 설치</a><a href="/product/" style="color:#111;font-weight:800">제품 안내</a><a href="/biz/">업종별</a><a href="/contact/" style="color:#111;font-weight:800">문의하기</a></div><a href="tel:01098768282" class="tel-btn">📞<span class="btn-tx"> 010-9876-8282</span></a><span class="telt htel">📞 010-9876-8282</span></div></nav>
 <div class="wrap" style="padding-top:24px;max-width:760px">
-<p style="font-size:13px;color:#888;margin-bottom:12px"><a href="/" style="color:#888;text-decoration:none">홈</a> &gt; <a href="/product/" style="color:#888;text-decoration:none">제품 안내</a> &gt; <a href="/product/card/" style="color:#888;text-decoration:none">카드단말기</a> &gt; 가격·설치비</p>
-<h1 style="font-size:26px;font-weight:900;color:#111;margin:0 0 14px;line-height:1.35">카드단말기 가격·설치비 한눈에 보기</h1>
+<p style="font-size:13px;color:#888;margin-bottom:12px"><a href="/" style="color:#888;text-decoration:none">홈</a> &gt; <a href="/product/" style="color:#888;text-decoration:none">제품 안내</a> &gt; <a href="/product/card/" style="color:#888;text-decoration:none">카드단말기</a> &gt; <span class="nb">가격·</span>설치비</p>
+<h1 style="font-size:26px;font-weight:900;color:#111;margin:0 0 14px;line-height:1.35">카드단말기 <span class="nb">가격·</span>설치비 한눈에 보기</h1>
 <p style="font-size:16px;line-height:1.8;color:#111;margin:0 0 10px"><b>카드단말기 설치비는 무료이고, 임대료와 관리비도 0원입니다.</b> 요금은 유선이 월 9,900원, 무선은 한 번 구매하는 방식으로 90,000원 또는 110,000원입니다.</p>
-<p style="font-size:15px;line-height:1.8;color:#333;margin:0 0 22px">전국 어디든 방문해서 설치해 드리며 견적은 무료입니다. 상담 전화는 010-9876-8282입니다.</p>
+<p style="font-size:15px;line-height:1.8;color:#333;margin:0 0 22px">전국 어디든 방문해서 설치해 드리며 견적은 무료입니다. 상담 전화는 <span class="nb">010-9876-8282</span>입니다.</p>
 <h2 style="font-size:19px;font-weight:900;color:#111;margin:26px 0 10px">유선과 무선 한눈에 비교</h2>
-<style>/* 2026-12-18 [131] 휴대폰: 표를 화면 폭에 맞추고(옆으로 밀기 없음), 오른쪽 떠 있는 버튼 자리는 [134] 공용 규칙(.wrap 오른쪽 52px)이 비운다. PC 는 그대로 */
+<style>.nb{white-space:nowrap}
+/* 2026-12-18 [131] 휴대폰: 표를 화면 폭에 맞추고(옆으로 밀기 없음), 오른쪽 떠 있는 버튼 자리는 [134] 공용 규칙(.wrap 오른쪽 52px)이 비운다. PC 는 그대로 */
 @media(max-width:768px){.pcmp{overflow:visible!important}.pcmp table{min-width:0!important;table-layout:fixed}.pcmp th,.pcmp td{padding:8px 7px!important;word-break:keep-all;overflow-wrap:anywhere}.pcmp th:nth-child(1){width:26%}.pcmp th:nth-child(2){width:34%}.pcmp .pc-once{display:block;font-size:14px;color:#555}}</style>
 <div class="pcmp" style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:14px;line-height:1.6;min-width:420px"><thead><tr><th ${TH}>구분</th><th ${TH}>유선</th><th ${TH}>무선</th></tr></thead><tbody>
 <tr><td ${TD}>요금</td><td ${TD}><b>월 9,900원</b></td><td ${TD}><b>90,000원 또는 110,000원</b><span class="pc-once">(1회 구매)</span></td></tr>
 <tr><td ${TD}>설치비</td><td ${TD}>무료</td><td ${TD}>무료</td></tr>
-<tr><td ${TD}>임대료·관리비</td><td ${TD}>0원</td><td ${TD}>0원</td></tr>
+<tr><td ${TD}><span class="nb">임대료·</span>관리비</td><td ${TD}>0원</td><td ${TD}>0원</td></tr>
 <tr><td ${TD}>결제 방식</td><td ${TD}>인터넷선을 꽂아 쓰는 고정형</td><td ${TD}>들고 다니며 쓰는 이동형</td></tr>
-<tr><td ${TD}>맞는 매장</td><td ${TD}>계산대가 한 곳에 있는 카페·식당·소매점</td><td ${TD}>테이블 결제, 배달, 야외 판매, 이동이 잦은 매장</td></tr>
+<tr><td ${TD}>맞는 매장</td><td ${TD}>계산대가 한 곳에 있는 <span class="nb">카페·</span><span class="nb">식당·</span>소매점</td><td ${TD}>테이블 결제, 배달, 야외 판매, 이동이 잦은 매장</td></tr>
 </tbody></table></div>
-<p style="font-size:14px;color:#555;margin:8px 0 0">카드 결제 수수료는 이 표에 들어 있지 않고, 카드사·VAN 기준대로 따로 붙습니다.</p>
+<p style="font-size:14px;color:#555;margin:8px 0 0">카드 결제 수수료는 이 표에 들어 있지 않고, <span class="nb">카드사·</span>VAN 기준대로 따로 붙습니다.</p>
 <h2 style="font-size:19px;font-weight:900;color:#111;margin:28px 0 10px">내 매장에 맞는 단말기 고르는 법</h2>
 <ul style="font-size:15px;line-height:1.8;color:#333;padding-left:20px;margin:0">
 <li>계산하는 자리가 늘 같은 곳이면 유선이 월 부담이 일정해 계산이 쉽습니다.</li>
 <li>손님 자리나 문 앞에서 결제받는다면 무선이 편합니다.</li>
 <li>한 번에 내는 돈을 줄이고 싶으면 유선, 매달 나가는 돈을 없애고 싶으면 무선을 보세요.</li>
-<li>포스기·키오스크·테이블오더를 같이 쓸 계획이면 단말기만 따로 정하지 말고 함께 상담받으세요.</li>
+<li><span class="nb">포스기·</span><span class="nb">키오스크·</span>테이블오더를 같이 쓸 계획이면 단말기만 따로 정하지 말고 함께 상담받으세요.</li>
 <li>어느 쪽이 나을지 모르겠으면 매장 사진이나 구조를 알려 주세요. 방문 견적은 무료입니다.</li>
 </ul>
 <h2 style="font-size:19px;font-weight:900;color:#111;margin:28px 0 10px">카드 수수료는 누가 정하나요</h2>
@@ -6880,7 +6887,7 @@ if(path==='/product/card/price'){
 ${faqHtml}
 <p style="font-size:13px;color:#777;margin:26px 0 0">2026년 12월 16일 기준으로 정리했습니다.</p>
 <p style="font-size:14px;margin:14px 0 0"><a href="/product/card/" style="color:#1d4ed8;font-weight:700">카드단말기 설치 안내 보기 →</a></p>
-<div class="cta"><h3>💳 카드단말기 견적 (견적 무료)</h3><p>설치비 무료 · 유선 월 9,900원 · 무선 9만·11만원(1회)</p><a href="tel:01098768282" class="cta-main">📞 010-9876-8282</a><span class="telt ctat">📞 010-9876-8282</span> <a href="sms:01098768282" class="cta-sms">📱 문자상담</a> <a href="/contact/?product=card" class="cta-sub">💬 상담 문의</a></div></div>${makeSiteFooter()}<div class="fl-wrap">
+<div class="cta"><h3>💳 카드단말기 견적 (견적 무료)</h3><p>설치비 <span class="nb">무료 ·</span> 유선 월 <span class="nb">9,900원 ·</span> 무선 <span class="nb">9만·</span>11만원(1회)</p><a href="tel:01098768282" class="cta-main">📞 010-9876-8282</a><span class="telt ctat">📞 010-9876-8282</span> <a href="sms:01098768282" class="cta-sms">📱 문자상담</a> <a href="/contact/?product=card" class="cta-sub">💬 상담 문의</a></div></div>${makeSiteFooter()}<div class="fl-wrap">
  <a href="tel:01098768282" class="fl-tel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5 19.79 19.79 0 01.22 2.84 2 2 0 012.18 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.15a16 16 0 006.94 6.94l1.41-1.41a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></a><span class="telt fabt">📞 010-9876-8282</span><a href="sms:01098768282" class="fl-sms"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/><line x1="8" y1="11" x2="8" y2="11.01"/><line x1="12" y1="11" x2="12" y2="11.01"/><line x1="16" y1="11" x2="16" y2="11.01"/></svg></a>
  <a href="/contact/?product=card" class="fl-chat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></a>
 </div>
